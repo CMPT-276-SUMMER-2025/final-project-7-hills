@@ -7,4 +7,4 @@ Here's the link to AI Disclosure Form of Dilpreet Mann:
 [AI Disclosure Form: Dilpreet Mann](/docs/ai-disclosures/M0_AI_Declaration_Dilpreet_Mann_301608343.pdf)
 
 Heres the link to the ai disclosure form of parmvir Dhillon
-[AI Disclosure Fprm: Parmvir Dhillon]("C:\Users\admin\psdcmpt276\final-project-7-hills\docs\ai-disclosures\M0_AI_Disclosure_Parmvir_Dhillon_301449799.pdf")
+[AI Disclosure Form: Parmvir Dhillon](https://github.com/CMPT-276-SUMMER-2025/final-project-7-hills/blob/107518776b9ba19ec4c74a7d7b858143d9525544/docs/ai-disclosures/M0_AI_Disclosure_Parmvir_Dhillon_301449799.pdf)
