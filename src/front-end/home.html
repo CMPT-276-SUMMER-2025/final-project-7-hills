@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitPalette – Upload</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+
+  <body class="home">
+    <!-- (optional) decorative <div class="bg-icons"> … </div> -->
+    <!-- OPTIONAL: decorative background icons -->
+    <div class="bg-icons">
+      <!-- Adjust individual top/left/right/bottom values to reposition -->
+      <!-- Dress (3) -->
+      <img
+        src="../../assets/back_dress.png"
+        class="bg-icon"
+        style="top: 6%; left: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_dress.png"
+        class="bg-icon"
+        style="top: 12%; right: 5%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_dress.png"
+        class="bg-icon"
+        style="bottom: 8%; left: 16%; width: 40px"
+        alt=""
+      />
+
+      <!-- Hanger (3) -->
+      <img
+        src="../../assets/back_hanger.png"
+        class="bg-icon"
+        style="top: 25%; right: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hanger.png"
+        class="bg-icon"
+        style="top: 48%; right: 6%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hanger.png"
+        class="bg-icon"
+        style="bottom: 42%; left: 10%; width: 40px"
+        alt=""
+      />
+
+      <!-- Hat (3) -->
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="top: 8%; right: 12%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="top: 8%; left: 18%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="bottom: 10%; right: 19%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="bottom: 30%; left: 22%; width: 40px"
+        alt=""
+      />
+
+      <!-- Hoodie (3) -->
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="top: 28%; left: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="top: 20%; right: 24%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="top: 70%; left: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="bottom: 12%; right: 8%; width: 40px"
+        alt=""
+      />
+
+      <!-- Shoes (3) -->
+      <img
+        src="../../assets/back_shoes.png"
+        class="bg-icon"
+        style="top: 38%; right: 12%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_shoes.png"
+        class="bg-icon"
+        style="top: 18%; left: 32%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_shoes.png"
+        class="bg-icon"
+        style="top: 52%; right: 21%; width: 40px"
+        alt=""
+      />
+
+      <!-- Winter‑hat (3) -->
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="top: 4%; right: 30%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="top: 34%; left: 20%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="top: 88%; left: 30%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="bottom: 26%; left: 80%; width: 40px"
+        alt=""
+      />
+    </div>
+
+    <div class="fade-overlay" aria-hidden="true"></div>
+
+    <header class="home-header">
+      <img
+        src="../../assets/FitPalette_logo.png"
+        alt="FitPalette logo"
+        class="home-logo"
+      />
+    </header>
+
+    <main class="upload-panel">
+      <h2 class="panel-heading">
+        Upload photos below to see your&nbsp;Harmony&nbsp;Score
+        <span
+          class="help-icon"
+          tabindex="0"
+          aria-label="What’s a Harmony Score?"
+          >?</span
+        >
+      </h2>
+
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="multiple">
+          Separate Items
+        </button>
+        <button class="mode-btn" data-mode="single">Full&nbsp;Outfit</button>
+      </div>
+
+      <div id="dropzones" class="dropzone-grid multiple-mode">
+        <!-- Re-usable drop-zone template (4 items + single-outfit) -->
+        <!-- Headwear -->
+        <div class="dropzone" data-label="Headwear">
+          <button class="dz-remove" aria-label="Remove image">×</button>
+          <input type="file" class="file-input" accept="image/*" hidden />
+
+          <div class="loader"><div class="progress"></div></div>
+
+          <div class="dz-inner">
+            <img src="../../assets/hat.png" class="item-icon" alt="" />
+            <span class="dz-label">Headwear</span>
+            <div class="dz-icons">
+              <img
+                src="../../assets/upload.png"
+                class="action-icon upload-btn"
+                alt="Upload"
+              />
+              <img
+                src="../../assets/drag.png"
+                class="action-icon drag-only"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tops -->
+        <div class="dropzone" data-label="Tops">
+          <button class="dz-remove" aria-label="Remove image">×</button>
+          <input type="file" class="file-input" accept="image/*" hidden />
+
+          <div class="loader"><div class="progress"></div></div>
+
+          <div class="dz-inner">
+            <img src="../../assets/polo.png" class="item-icon" alt="" />
+            <span class="dz-label">Tops</span>
+            <div class="dz-icons">
+              <img
+                src="../../assets/upload.png"
+                class="action-icon upload-btn"
+                alt="Upload"
+              />
+              <img
+                src="../../assets/drag.png"
+                class="action-icon drag-only"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottoms -->
+        <div class="dropzone" data-label="Bottoms">
+          <button class="dz-remove" aria-label="Remove image">×</button>
+          <input type="file" class="file-input" accept="image/*" hidden />
+
+          <div class="loader"><div class="progress"></div></div>
+
+          <div class="dz-inner">
+            <img src="../../assets/jeans.png" class="item-icon" alt="" />
+            <span class="dz-label">Bottoms</span>
+            <div class="dz-icons">
+              <img
+                src="../../assets/upload.png"
+                class="action-icon upload-btn"
+                alt="Upload"
+              />
+              <img
+                src="../../assets/drag.png"
+                class="action-icon drag-only"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Footwear -->
+        <div class="dropzone" data-label="Footwear">
+          <button class="dz-remove" aria-label="Remove image">×</button>
+          <input type="file" class="file-input" accept="image/*" hidden />
+
+          <div class="loader"><div class="progress"></div></div>
+
+          <div class="dz-inner">
+            <img src="../../assets/sneakers.png" class="item-icon" alt="" />
+            <span class="dz-label">Footwear</span>
+            <div class="dz-icons">
+              <img
+                src="../../assets/upload.png"
+                class="action-icon upload-btn"
+                alt="Upload"
+              />
+              <img
+                src="../../assets/drag.png"
+                class="action-icon drag-only"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Entire Outfit (shows only in single-mode) -->
+        <div class="dropzone single" data-label="Outfit">
+          <button class="dz-remove" aria-label="Remove image">×</button>
+          <input type="file" class="file-input" accept="image/*" hidden />
+
+          <div class="loader"><div class="progress"></div></div>
+
+          <div class="dz-inner single-inner">
+            <img src="../../assets/polo.png" class="item-icon" alt="" />
+            <span class="dz-label">Entire Outfit</span>
+            <div class="dz-icons">
+              <img
+                src="../../assets/upload.png"
+                class="action-icon upload-btn"
+                alt="Upload"
+              />
+              <img
+                src="../../assets/drag.png"
+                class="action-icon drag-only"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <button id="resetBtn" class="reset-btn" type="button">Reset All</button>
+        <button id="nextBtn" class="next-btn" disabled>Next</button>
+      </div>
+    </main>
+
+    <script src="home.js"></script>
+
+    <!-- scroll-up snippet (unchanged) -->
+    <script>
+      const overlay = document.querySelector(".fade-overlay");
+      function gotoSplash() {
+        overlay.style.transition = "opacity .45s";
+        overlay.style.opacity = 1;
+        setTimeout(() => (location = "index.html"), 450);
+      }
+      addEventListener("wheel", (e) => {
+        if (e.deltaY < -50) gotoSplash();
+      });
+      let t0 = null;
+      addEventListener("touchstart", (e) => (t0 = e.touches[0].clientY));
+      addEventListener("touchmove", (e) => {
+        if (t0 !== null && t0 - e.touches[0].clientY < -60) {
+          gotoSplash();
+          t0 = null;
+        }
+      });
+    </script>
+  </body>
+</html>
