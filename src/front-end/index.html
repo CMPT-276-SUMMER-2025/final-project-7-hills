@@ -1,1 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitPalette – Welcome</title>
 
+    <!-- global styles (logo, wobble, modal, etc.) -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="splash">
+    <!-- ───────── decorative background art ───────── -->
+
+    <!-- dark overlay that we fade to grey when navigating -->
+    <div class="fade-overlay" aria-hidden="true"></div>
+
+    <!-- info button + modal -->
+    <button class="info-btn" aria-label="About FitPalette">
+      <span class="info-icon">i</span>
+    </button>
+    <div
+      class="info-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="info-content">
+        <h2 id="modal-title">Meet the Team</h2>
+        <p>
+          FitPalette was crafted with ❤️ by Mehrdad, Veer,<br />
+          Dilpreet &amp; Parmvir.<br /><br />We believe colour harmony should be
+          effortless for everyone.
+        </p>
+        <button class="close-modal" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- wobbling chevrons (visual hint only) -->
+    <div class="chevron-stack" aria-hidden="true">
+      <svg class="chevron" viewBox="0 0 24 24">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+      <svg class="chevron" viewBox="0 0 24 24">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+      <svg class="chevron" viewBox="0 0 24 24">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </div>
+
+    <!-- splash‑page JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
