@@ -75,4 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
 document.documentElement.style.setProperty('--score', mockData.analysis.score);
 // Set the score variable (e.g., 75/100)
 document.documentElement.style.setProperty('--score', 75); 
+document.getElementById('dialFill').style.setProperty('--score', 75);
+
 
