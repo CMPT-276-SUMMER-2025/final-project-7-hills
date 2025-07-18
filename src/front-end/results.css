@@ -1,0 +1,493 @@
+/* results.css */
+
+:root {
+  --bg-color: #f8f9fa; /* Light gray base */
+  --accent-light: rgba(39, 85, 89, 0.03); /* Brand green tint */
+}
+
+body {
+  background: 
+    /* Soft crosshatch pattern */
+    linear-gradient(135deg, var(--accent-light) 25%, transparent 25%) -50px 0,
+    linear-gradient(225deg, var(--accent-light) 25%, transparent 25%) -50px 0,
+    linear-gradient(315deg, var(--accent-light) 25%, transparent 25%),
+    linear-gradient(45deg, var(--accent-light) 25%, transparent 25%);
+  background-size: 100px 100px;
+  background-color: var(--bg-color);
+}
+:root {
+  --brand-green: #275559;
+  --accent-orange: #FF8402;
+  --danger-red: #C94141;
+  --cool-color: #1E90FF;
+  --warm-color: #FF8402;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+body {
+  font-family: 'Poppins', sans-serif; /* Keep existing fonts/etc. */
+  color: #333;
+  line-height: 1.6;
+  /* === NEW BACKGROUND === */
+  background: 
+    radial-gradient(circle at 1px 1px, rgba(39, 85, 89, 0.03) 1px, transparent 0),
+    radial-gradient(circle at 70% 30%, rgba(39, 85, 89, 0.03), transparent 70%),
+    #f8f9fa;
+  background-size: 40px 40px, auto;
+  /* === END BACKGROUND === */
+}
+/*body {
+  background: #4c90d3;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  line-height: 1.6;
+  padding: 0;
+  margin: 0;
+}*/
+
+.results-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.results-header .logo {
+  width: 180px;
+}
+.results-header h1 {
+  font-size: 2rem;
+  color: var(--brand-green);
+  margin-top: 1rem;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+}
+.card h2 {
+  font-size: 1.25rem;
+  margin-top: 0;
+  color: var(--brand-green);
+  border-bottom: 2px solid #EEE;
+  padding-bottom: 0.5rem;
+}
+
+/* Outfit Items */
+.outfit-items {
+  grid-column: span 4;
+}
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.items-grid .item {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.items-grid .item::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  text-align: center;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Color Palette */
+.color-palette {
+  grid-column: span 4;
+}
+.palette-display {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.swatches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.swatch {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.palette-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+.palette-labels div {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  font-weight: 500;
+}
+
+/* Harmony Score */
+.harmony-score {
+  grid-column: span 4;
+}
+.score-dial {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--brand-green) 0% 75%,
+    #EEE 75% 100%
+  );
+  margin: 1.5rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.score-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brand-green);
+  background: white;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scheme-info {
+  text-align: center;
+}
+.scheme-name {
+  font-weight: 600;
+  color: var(--brand-green);
+  margin-bottom: 0.5rem;
+}
+.scheme-rationale {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Temperature Balance */
+.temperature-balance {
+  grid-column: span 6;
+}
+.meter-container {
+  margin-top: 1rem;
+}
+.meter {
+  height: 10px;
+  background: linear-gradient(to right, var(--cool-color), var(--warm-color));
+  border-radius: 5px;
+  margin: 0.5rem 0;
+  position: relative;
+}
+.warm-fill {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 5px;
+  position: absolute;
+  right: 0;
+}
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #666;
+}
+.temperature-tip {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  color: #555;
+}
+
+/* AI Suggestions */
+.ai-suggestions {
+  grid-column: span 6;
+}
+.suggestion-content {
+  margin-top: 1rem;
+}
+.accent-swatches {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.suggestion-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.suggestion-text strong {
+  color: var(--brand-green);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    grid-column: span 1 !important;
+  }
+}
+
+/* Add these to your existing :root and body styles */
+:root {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --cool-bg: rgba(30, 144, 255, 0.08);
+  --warm-bg: rgba(255, 132, 2, 0.08);
+}
+
+body {
+  background: var(--bg-gradient);
+}
+
+/* Card Styling */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Section-Specific Backgrounds */
+.harmony-score {
+  background: var(--card-bg), 
+              radial-gradient(circle at 70% 30%, rgba(39, 85, 89, 0.05) 0%, transparent 50%);
+}
+
+.temperature-balance {
+  background: var(--cool-bg);
+  border-left: 4px solid var(--cool-color);
+}
+
+.ai-suggestions {
+  background: var(--warm-bg);
+  border-left: 4px solid var(--accent-orange);
+}
+
+/* Color Swatches */
+.swatch {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+}
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+/* Score Dial Glow Effect */
+.score-dial {
+  box-shadow: 
+    0 0 0 4px rgba(39, 85, 89, 0.1),
+    0 0 0 8px rgba(39, 85, 89, 0.05);
+}
+
+/* Temperature Meter */
+.meter {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.warm-fill {
+  box-shadow: inset -2px 0 3px rgba(0, 0, 0, 0.1);
+}
+/* Add to results.css */
+.results-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.brand-title h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--brand-green);
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.brand-title .tagline {
+  font-size: 1.1rem;
+  color: var(--accent-orange);
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+/* Add to results.css */
+/*@keyframes fillDial {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(calc(var(--score) * 3.6deg)); }
+}
+.score-dial {
+  animation: fillDial 2s ease-out forwards;
+}*/
+/* Updated Dial CSS */
+.score-dial {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #EEE; /* Base color */
+  overflow: hidden; /* Hides overflowing fill */
+}
+
+.dial-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%; /* Only fill half the circle */
+  background: var(--brand-green);
+  transform-origin: center top; /* Pins rotation to the top */
+  animation: fillDial 1.5s ease-out forwards;
+}
+
+@keyframes fillDial {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(calc(var(--score) * 1.8deg)); } /* 180° max = 100% score */
+}
+.score-dial::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 3px;
+  height: 10px;
+  background: white;
+  transform: translateX(-50%);
+}
+
+body {
+  background: 
+    url('assets/subtle-texture.png') center/cover,
+    var(--bg-gradient);
+  background-blend-mode: overlay;
+}
+.card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(39, 85, 89, 0.15);
+}
+/* Pulse effect on score */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.score-value {
+  animation: pulse 2s infinite;
+}
+
+/* Bounce on suggestion swatches */
+.accent-swatches .swatch:hover {
+  animation: bounce 0.5s;
+}
+/* Back Button Styles */
+.back-button {
+  position: absolute;
+  left: 1.5rem;
+  top: 1.5rem;
+  background: rgba(39, 85, 89, 0.1); /* Semi-transparent brand green */
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1rem 0.5rem 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--brand-green);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background: rgba(39, 85, 89, 0.2);
+  transform: translateX(-2px);
+}
+
+.back-icon {
+  width: 16px;
+  height: 16px;
+  filter: invert(26%) sepia(11%) saturate(1779%) hue-rotate(135deg) brightness(96%) contrast(94%);
+}
+.back-button {
+  position: absolute;
+  left: 2rem;
+  top: 2rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(39, 85, 89, 0.15);
+  border-radius: 50px;
+  padding: 0.65rem 1.25rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--brand-green);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(39, 85, 89, 0.1);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.back-button:hover {
+  background: white;
+  transform: translateX(-4px);
+  box-shadow: 
+    0 4px 12px rgba(39, 85, 89, 0.15),
+    inset 0 0 0 1px rgba(39, 85, 89, 0.2);
+}
+
+.back-icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--brand-green);
+  transition: transform 0.3s ease;
+}
+
+.back-button:hover .back-icon {
+  transform: translateX(-2px);
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+  .back-button {
+    left: 1rem;
+    top: 1rem;
+    padding: 0.5rem 1rem;
+  }
+}
+.back-button {
+  animation: pulse-gentle 2s infinite;
+}
+@keyframes pulse-gentle {
+  0% { box-shadow: 0 2px 8px rgba(39, 85, 89, 0.1); }
+  50% { box-shadow: 0 2px 12px rgba(39, 85, 89, 0.2); }
+  100% { box-shadow: 0 2px 8px rgba(39, 85, 89, 0.1); }
+}

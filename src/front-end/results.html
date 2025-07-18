@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitPalette – Harmony Results</title>
+  <link rel="stylesheet" href="results.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="bg-pattern" aria-hidden="true"></div>
+
+  
+  <div class="results-container">
+    <!-- Header -->
+    <!-- Updated Header in results.html -->
+     <button class="back-button" onclick="window.location.href='home.html'">
+  <svg class="back-icon" viewBox="0 0 24 24">
+    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+  </svg>
+  <span>Back to Upload</span>
+</button>
+<header class="results-header">
+  <div class="brand-title">
+    <h1>FitPalette</h1>
+    <p class="tagline">Your Outfit Harmony</p>
+  </div>
+</header>
+<header class="results-header">
+  <!-- Back Button -->
+  <button class="back-button" onclick="window.location.href='home.html'">
+    <img src="assets/back-arrow.svg" alt="Back" class="back-icon">
+    Back to Upload
+  </button>
+  
+  
+</header>
+
+    <!-- Main Results Grid -->
+    <main class="results-grid">
+      <!-- Uploaded Items -->
+      <section class="outfit-items card">
+        <h2>Your Outfit</h2>
+        <div class="items-grid" id="uploadedItems">
+          <!-- Dynamically filled via JS -->
+        </div>
+      </section>
+
+      <!-- Color Palette -->
+      <section class="color-palette card">
+        <h2>Color Palette</h2>
+        <div class="palette-display">
+          <div class="swatches" id="colorSwatches"></div>
+          <div class="palette-labels" id="colorLabels"></div>
+        </div>
+      </section>
+
+      <!-- Harmony Score -->
+      <section class="harmony-score card">
+        <h2>Harmony Score</h2>
+        <div class="score-dial">
+          <div class="dial-fill" id="dialFill"></div>
+          <span class="score-value" id="scoreValue">75</span>
+        </div>
+        <div class="scheme-info">
+          <p class="scheme-name" id="schemeName">Triadic Scheme</p>
+          <p class="scheme-rationale" id="rationale">Well-balanced but could use more contrast.</p>
+        </div>
+      </section>
+
+      <!-- Temperature Balance -->
+      <section class="temperature-balance card">
+        <h2>Warm-Cool Balance</h2>
+        <div class="meter-container">
+          <div class="meter-labels">
+            <span>Cool</span>
+            <span>Warm</span>
+          </div>
+          <div class="meter">
+            <div class="warm-fill" id="warmFill" style="width: 72%"></div>
+          </div>
+          <p class="temperature-tip" id="temperatureTip">72% warm – Add a cool accent for balance.</p>
+        </div>
+      </section>
+
+      <!-- AI Suggestions (Conditional) -->
+      <section class="ai-suggestions card" id="suggestionsSection">
+        <h2>AI Suggestions</h2>
+        <div class="suggestion-content">
+          <div class="accent-swatches" id="accentSwatches"></div>
+          <p class="suggestion-text" id="suggestionText">
+            Try adding a <strong>gold belt (#FFD700)</strong> or <strong>lavender scarf (#9370DB)</strong>.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="results.js"></script>
+</body>
+</html>

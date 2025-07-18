@@ -121,6 +121,20 @@ function updateLayout() {
 updateLayout();
 
 /* ---------- Next button ---------- */
-nextBtn.addEventListener("click", () => {
+/*nextBtn.addEventListener("click", () => {
   if (!nextBtn.disabled) location.href = "page3.html";
+});*/
+// Inside home.js (modify the Next button event listener)
+nextBtn.addEventListener("click", () => {
+  if (!nextBtn.disabled) {
+    // Save uploaded images to localStorage
+    const uploadedImages = [];
+    document.querySelectorAll(".dropzone.has-image").forEach((dz) => {
+      const label = dz.dataset.label; // e.g., "Headwear"
+      const image = dz.style.backgroundImage.slice(4, -1).replace(/"/g, ""); // Extract base64 URL
+      uploadedImages.push({ label, image });
+    });
+    localStorage.setItem("uploadedOutfit", JSON.stringify(uploadedImages));
+    location.href = "results.html";
+  }
 });
