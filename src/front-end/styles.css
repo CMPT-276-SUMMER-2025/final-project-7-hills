@@ -1,1 +1,191 @@
+/*******************************************************
+ *                 FitPalette – GLOBAL STYLES          *
+ *******************************************************/
 
+/* ───────── Reset & Base ───────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ───────── Full‑screen Splash (index.html) ───────── */
+.splash {
+  background: url("../../assets/fitpalette-high-resolution-logo.png") center 18% /
+    contain no-repeat;
+  background-color: #c9cbc9;
+  position: relative;
+}
+
+/* Taller screens → push logo higher */
+@media (min-height: 900px) {
+  .splash {
+    background-position: center 12%;
+  }
+}
+@media (min-height: 1200px) {
+  .splash {
+    background-position: center 7%;
+  }
+}
+
+/* ───────── Fade Overlay (parallax effect) ───────── */
+.fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: #c9cbc9;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 5;
+}
+
+/* ───────── Info Button ───────── */
+.info-btn {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #275559; /* brand‑green border */
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.info-btn:hover {
+  background: #ffffffee;
+}
+
+.info-icon {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #275559;
+  line-height: 1;
+}
+
+/* ───────── Info Modal ───────── */
+.info-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  display: grid;
+  place-content: center;
+
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.info-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.info-content {
+  background: #275559; /* brand‑green panel */
+  color: #ffffff; /* white text */
+
+  width: min(90vw, 420px);
+  padding: 2rem 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
+
+  position: relative;
+  text-align: center;
+}
+
+.close-modal {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+
+  border: none;
+  background: transparent;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: #c9cbc9; /* light‑grey “×” */
+}
+
+/* ───────── Chevron CTA (scroll hint) ───────── */
+.chevron-stack {
+  position: absolute;
+  left: 50%;
+  bottom: 1vh;
+  transform: translate(-50%, 0);
+
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  outline: none;
+  z-index: 6;
+
+  animation: wobble 2.2s ease-in-out infinite;
+}
+
+.chevron {
+  width: 44px;
+  height: 44px;
+  stroke: #275559;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+
+  margin-top: -22px; /* tight overlap */
+}
+
+/* Wobble animation */
+@keyframes wobble {
+  0%,
+  100% {
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -4px) rotate(-4deg);
+  }
+  50% {
+    transform: translate(-50%, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate(-50%, 4px) rotate(4deg);
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Decorative Faded Icons (splash + home pages)
+   Add <div class="bg-icons">…</div> inside body.
+──────────────────────────────────────────────── */
+.bg-icons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-icon {
+  position: absolute;
+  width: 160px;
+  opacity: 0.16;
+}
+
+/* subtle blur on splash for extra depth */
+.splash .bg-icon {
+  filter: blur(0.6px);
+}

@@ -1,0 +1,302 @@
+/*******************************************************
+ *                 FitPalette – HOME PAGE              *
+ *******************************************************/
+
+/* ───────── global tokens ───────── */
+:root {
+  --dz-size: 90px; /* drop-zone height              */
+  --dz-text-size: 1.55rem; /* label font size               */
+  --item-icon: 70px; /* hat / polo / … icon size      */
+  --action-icon: 30px; /* upload & drag icon size       */
+
+  --brand-green: #275559;
+  --accent-orange: #ff8402; /* logo orange                   */
+  --danger-red: #c94141;
+}
+
+/* ---------- background & layout ---------- */
+body.home {
+  background: #c9cbc9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* decorative faded icons (optional) */
+.bg-icons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-icon {
+  position: absolute;
+  width: 160px;
+  opacity: 0.16;
+}
+
+/* ---------- logo ---------- */
+.home-header {
+  margin-top: 2rem;
+  z-index: 1;
+}
+.home-logo {
+  width: clamp(180px, 22vw, 260px);
+  height: auto;
+}
+
+/* ---------- page heading + tooltip ---------- */
+.panel-heading {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brand-green);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.help-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand-green);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  cursor: help;
+  position: relative;
+}
+.help-icon::after {
+  content: "Harmony Score measures how well your colours work together.";
+  position: absolute;
+  left: 50%;
+  bottom: 140%;
+  transform: translateX(-50%);
+  width: 220px;
+  padding: 0.6rem 0.75rem;
+  background: #333;
+  color: #fff;
+  font-size: 0.75rem;
+  border-radius: 0.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.help-icon:hover::after,
+.help-icon:focus-visible::after {
+  opacity: 1;
+}
+
+/* ---------- two-button mode toggle ---------- */
+.mode-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+.mode-btn {
+  padding: 0.55rem 1.4rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--brand-green);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.mode-btn:hover {
+  opacity: 0.65;
+}
+.mode-btn.active {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.mode-btn:focus-visible {
+  outline: 2px dashed #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- drop-zone grid ---------- */
+.dropzone-grid {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+.multiple-mode {
+  grid-template-columns: repeat(2, 1fr);
+}
+.single-mode {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- each drop-zone ---------- */
+.dropzone {
+  position: relative;
+  z-index: 1;
+  background: #e5e7e9;
+  border: 3px dashed var(--brand-green);
+  border-radius: 0.75rem;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  min-height: var(--dz-size);
+  text-align: center;
+  overflow: hidden;
+}
+.dropzone.single {
+  display: none;
+  min-height: calc(var(--dz-size) * 1.4);
+}
+.dropzone:hover {
+  background: #dfe2e3;
+}
+.dropzone.drag-over {
+  background: #dfe8e3;
+} /* highlight on drag */
+
+/* file input is hidden in markup */
+.file-input {
+  display: none;
+}
+
+/* ---------- loader + live progress ---------- */
+.loader {
+  position: absolute;
+  inset: 0;
+  background: rgba(229, 231, 233, 0.85);
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.progress {
+  height: 4px;
+  width: 0%;
+  background: var(--brand-green);
+  flex-shrink: 0;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+/* ---------- inner layout ---------- */
+.dz-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+.single-inner {
+  gap: 1.15rem;
+}
+.dz-label {
+  color: var(--brand-green);
+  font-weight: 700;
+  font-size: var(--dz-text-size);
+}
+.item-icon {
+  width: var(--item-icon);
+  height: var(--item-icon);
+  object-fit: contain;
+}
+
+/* ---------- upload / drag icons ---------- */
+.dz-icons {
+  display: flex;
+  gap: 0.6rem;
+}
+.upload-btn {
+  cursor: pointer;
+} /* only clickable element */
+.drag-only {
+  pointer-events: none;
+} /* decorative only */
+.action-icon {
+  width: var(--action-icon);
+  height: var(--action-icon);
+  object-fit: contain;
+  filter: invert(26%) sepia(11%) saturate(1779%) hue-rotate(135deg)
+    brightness(96%) contrast(94%);
+}
+
+/* ---------- remove (×) button ---------- */
+.dz-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: var(--danger-red);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+.dropzone.has-image .dz-remove {
+  display: inline-flex;
+}
+
+/* ---------- action buttons row ---------- */
+.panel-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Reset */
+.reset-btn {
+  padding: 0.9rem 2.8rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--accent-orange);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.reset-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Next */
+.next-btn {
+  padding: 0.9rem 2.8rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--brand-green);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transition: transform 0.2s;
+}
+.next-btn.ready {
+  cursor: pointer;
+  opacity: 1;
+}
+.next-btn.ready:hover {
+  transform: translateY(-2px);
+}
+
+/* ensure both buttons rest flush */
+.reset-btn,
+.next-btn {
+  transform: none;
+} /* no offset in default state */
