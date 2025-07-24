@@ -1,0 +1,29 @@
+{
+  "name": "final-project-7-hills",
+  "version": "1.0.0",
+  "description": "## **Group Members** - Veer Gajjar   - Dilpreet Mann   - Mehrdad Momeni Zadeh   - Parmvir Dhillon",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CMPT-276-SUMMER-2025/final-project-7-hills.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/CMPT-276-SUMMER-2025/final-project-7-hills/issues"
+  },
+  "homepage": "https://github.com/CMPT-276-SUMMER-2025/final-project-7-hills#readme",
+  "devDependencies": {
+    "eslint": "^9.31.0",
+    "htmlhint": "^1.6.3",
+    "stylelint": "^16.22.0",
+    "stylelint-config-standard": "^38.0.0"
+  }
+}
