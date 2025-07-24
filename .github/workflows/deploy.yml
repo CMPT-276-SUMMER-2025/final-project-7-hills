@@ -62,11 +62,11 @@ jobs:
       # Step 6: Deploy to GitHub Pages.
       # This action automatically deploys your static site to GitHub Pages.
       # It uses the 'gh-pages' branch for deployment.
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }} # Automatically provided by GitHub Actions
-          publish_dir: ./ # The directory containing your static files (e.g., index.html, home.html, result.html, styles/, scripts/)
-          # If your files are in a 'dist' or 'build' folder after a build step, change this to './dist' or './build'
-          # If you want to keep the history of deployments, set 'keep_files: true'
-          # keep_files: true
+      # - name: Deploy to GitHub Pages
+      #   uses: peaceiris/actions-gh-pages@v4
+      #   with:
+      #     github_token: ${{ secrets.GITHUB_TOKEN }} # Automatically provided by GitHub Actions
+      #     publish_dir: ./ # The directory containing your static files (e.g., index.html, home.html, result.html, styles/, scripts/)
+      #     # If your files are in a 'dist' or 'build' folder after a build step, change this to './dist' or './build'
+      #     # If you want to keep the history of deployments, set 'keep_files: true'
+      #     # keep_files: true
