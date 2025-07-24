@@ -1,0 +1,72 @@
+# This workflow is named "Deploy to GitHub Pages" and will automate the CI/CD process for your FitPalette project.
+name: Deploy to GitHub Pages
+
+# Controls when the workflow will run.
+on:
+  push:
+    branches:
+      - main # This workflow will run whenever there's a push to the 'main' branch.
+
+  # Allows you to run this workflow manually from the Actions tab in GitHub.
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel.
+jobs:
+  build-and-deploy:
+    # The type of runner that the job will run on.
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job.
+    steps:
+      # Step 1: Checks out your repository under $GITHUB_WORKSPACE, so your workflow can access it.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Node.js environment. This is useful for installing linters or build tools.
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18' # Use a stable Node.js version
+
+      # Step 3: Install dependencies.
+      # This step is crucial if you have a package.json for linters, build tools, or frameworks.
+      # If your project is purely HTML/CSS/JS without npm dependencies, you can skip this.
+      - name: Install dependencies (if any)
+        run: npm install # This command will install packages defined in package.json
+
+      # Step 4: Run Linting for JavaScript, CSS, and HTML.
+      # You'll need to install these linters as dev dependencies and configure them.
+      # Example: npm install --save-dev eslint stylelint htmlhint
+      # And create config files like .eslintrc.js, .stylelintrc.json, .htmlhintrc
+      - name: Run ESLint (JavaScript Linting)
+        run: npx eslint . # Runs ESLint on all files in the current directory
+        continue-on-error: true # Set to false if you want the workflow to fail on linting errors
+
+      - name: Run Stylelint (CSS Linting)
+        run: npx stylelint "**/*.css" # Runs Stylelint on all CSS files
+        continue-on-error: true # Set to false if you want the workflow to fail on linting errors
+
+      - name: Run HTMLHint (HTML Linting)
+        run: npx htmlhint "*.html" # Runs HTMLHint on all HTML files in the root
+        continue-on-error: true # Set to false if you want the workflow to fail on linting errors
+
+      # Step 5: Build the project (if necessary).
+      # For a simple static site, this might just be copying files or minifying them.
+      # If you have a build script (e.g., 'npm run build'), use that.
+      - name: Build Project
+        run: |
+          echo "No specific build step required for this static project beyond linting and file presence."
+          # If you had a build step, e.g., using a bundler like Webpack or Parcel, it would go here:
+          # npm run build
+
+      # Step 6: Deploy to GitHub Pages.
+      # This action automatically deploys your static site to GitHub Pages.
+      # It uses the 'gh-pages' branch for deployment.
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }} # Automatically provided by GitHub Actions
+          publish_dir: ./ # The directory containing your static files (e.g., index.html, home.html, result.html, styles/, scripts/)
+          # If your files are in a 'dist' or 'build' folder after a build step, change this to './dist' or './build'
+          # If you want to keep the history of deployments, set 'keep_files: true'
+          # keep_files: true

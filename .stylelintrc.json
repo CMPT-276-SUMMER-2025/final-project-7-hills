@@ -1,0 +1,9 @@
+{
+    "extends": "stylelint-config-standard",
+    "rules": {
+      "indentation": 2,
+      "selector-list-comma-newline-after": "always",
+      "block-opening-brace-space-before": "always",
+      "color-no-invalid-hex": true
+    }
+  }
