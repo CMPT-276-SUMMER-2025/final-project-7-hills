@@ -125,16 +125,43 @@ updateLayout();
   if (!nextBtn.disabled) location.href = "page3.html";
 });*/
 // Inside home.js (modify the Next button event listener)
-nextBtn.addEventListener("click", () => {
+nextBtn.addEventListener("click", async () => {
   if (!nextBtn.disabled) {
-    // Save uploaded images to localStorage
     const uploadedImages = [];
-    document.querySelectorAll(".dropzone.has-image").forEach((dz) => {
+    const formData = new FormData();
+
+    document.querySelectorAll(".dropzone.has-image").forEach((dz, index) => {
       const label = dz.dataset.label; // e.g., "Headwear"
-      const image = dz.style.backgroundImage.slice(4, -1).replace(/"/g, ""); // Extract base64 URL
-      uploadedImages.push({ label, image });
+      const base64Image = dz.style.backgroundImage.slice(5, -2); // remove url("...")
+
+      // Convert base64 to Blob
+      const byteString = atob(base64Image.split(",")[1]);
+      const mimeString = base64Image.split(",")[0].split(":")[1].split(";")[0];
+      const ab = new ArrayBuffer(byteString.length);
+      const ia = new Uint8Array(ab);
+      for (let i = 0; i < byteString.length; i++) {
+        ia[i] = byteString.charCodeAt(i);
+      }
+      const blob = new Blob([ab], { type: mimeString });
+
+      // Append each image to formData
+      formData.append("image", blob, `${label || "item"}-${index}.png`);
+      uploadedImages.push({ label, blob });
     });
-    localStorage.setItem("uploadedOutfit", JSON.stringify(uploadedImages));
-    location.href = "results.html";
+
+    try {
+      const response = await fetch("http://localhost:4000/api/vision", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+      sessionStorage.setItem("fitpaletteResults", JSON.stringify(result));
+      window.location.href = "results.html";
+    } catch (err) {
+      console.error("API upload failed:", err);
+      alert("Image analysis failed. Please try again.");
+    }
   }
 });
+
