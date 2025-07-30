@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 // Import the Gemini service we just created
-const geminiService = require("../../../services/geminiService"); // Path from api/ to services/
+const geminiService = require("../services/geminiService"); // Path from api/ to services/
 
 // Define a POST route for Gemini analysis
 // For now, we'll use dummy colors as input, as Vision API isn't integrated yet.
