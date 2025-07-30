@@ -26,7 +26,6 @@ function wireZone(dz) {
   const uploadBtn = dz.querySelector(".upload-btn");
   const removeBtn = dz.querySelector(".dz-remove");
 
-  /* only one listener per element */
   uploadBtn.addEventListener("click", () => input.click());
   input.addEventListener("change", () => {
     if (input.files.length) loadFile(dz, input.files[0]);
@@ -51,7 +50,7 @@ dropzones.addEventListener("drop", (e) => {
   const dz = e.target.closest(".dropzone");
   if (dz && e.dataTransfer.files.length) {
     loadFile(dz, e.dataTransfer.files[0]);
-    dz.querySelector(".file-input").value = ""; // keep input clear
+    dz.querySelector(".file-input").value = "";
   }
 });
 
@@ -89,7 +88,7 @@ function clearZone(dz) {
   dz.classList.remove("has-image");
   dz.querySelector(".dz-remove").style.display = "none";
   dz.querySelector(".progress").style.width = "0%";
-  dz.querySelector(".file-input").value = ""; // reset input
+  dz.querySelector(".file-input").value = "";
   validate();
 }
 
@@ -121,33 +120,25 @@ function updateLayout() {
 updateLayout();
 
 /* ---------- Next button ---------- */
-/*nextBtn.addEventListener("click", () => {
-  if (!nextBtn.disabled) location.href = "page3.html";
-});*/
-// Inside home.js (modify the Next button event listener)
 nextBtn.addEventListener("click", async () => {
   if (!nextBtn.disabled) {
-    const uploadedImages = [];
     const formData = new FormData();
+    const dz = document.querySelector(".dropzone.has-image");
+    if (!dz) return;
 
-    document.querySelectorAll(".dropzone.has-image").forEach((dz, index) => {
-      const label = dz.dataset.label; // e.g., "Headwear"
-      const base64Image = dz.style.backgroundImage.slice(5, -2); // remove url("...")
+    const label = dz.dataset.label;
+    const base64Image = dz.style.backgroundImage.slice(5, -2);
 
-      // Convert base64 to Blob
-      const byteString = atob(base64Image.split(",")[1]);
-      const mimeString = base64Image.split(",")[0].split(":")[1].split(";")[0];
-      const ab = new ArrayBuffer(byteString.length);
-      const ia = new Uint8Array(ab);
-      for (let i = 0; i < byteString.length; i++) {
-        ia[i] = byteString.charCodeAt(i);
-      }
-      const blob = new Blob([ab], { type: mimeString });
+    const byteString = atob(base64Image.split(",")[1]);
+    const mimeString = base64Image.split(",")[0].split(":")[1].split(";")[0];
+    const ab = new ArrayBuffer(byteString.length);
+    const ia = new Uint8Array(ab);
+    for (let i = 0; i < byteString.length; i++) {
+      ia[i] = byteString.charCodeAt(i);
+    }
+    const blob = new Blob([ab], { type: mimeString });
 
-      // Append each image to formData
-      formData.append("image", blob, `${label || "item"}-${index}.png`);
-      uploadedImages.push({ label, blob });
-    });
+    formData.append("image", blob, `${label || "item"}.png`);
 
     try {
       const response = await fetch("http://localhost:4000/api/vision", {
@@ -164,4 +155,3 @@ nextBtn.addEventListener("click", async () => {
     }
   }
 });
-

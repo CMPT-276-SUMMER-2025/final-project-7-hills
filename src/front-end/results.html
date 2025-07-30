@@ -8,38 +8,31 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 </head>
 <body>
-    <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-pattern" aria-hidden="true"></div>
 
-  
   <div class="results-container">
+    <!-- Back Button -->
+    <button class="back-button" onclick="window.location.href='home.html'">
+      <svg class="back-icon" viewBox="0 0 24 24">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+      </svg>
+      <span>Back to Upload</span>
+    </button>
+
     <!-- Header -->
-    <!-- Updated Header in results.html -->
-     <button class="back-button" onclick="window.location.href='home.html'">
-  <svg class="back-icon" viewBox="0 0 24 24">
-    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-  </svg>
-  <span>Back to Upload</span>
-</button>
-<header class="results-header">
-  <div class="brand-title">
-    <h1>FitPalette</h1>
-    <p class="tagline">Your Outfit Harmony</p>
-  </div>
-</header>
-<header class="results-header">
-  
-  
-  
-</header>
+    <header class="results-header">
+      <div class="brand-title">
+        <h1>FitPalette</h1>
+        <p class="tagline">Your Outfit Harmony</p>
+      </div>
+    </header>
 
     <!-- Main Results Grid -->
     <main class="results-grid">
       <!-- Uploaded Items -->
       <section class="outfit-items card">
         <h2>Your Outfit</h2>
-        <div class="items-grid" id="uploadedItems">
-          <!-- Dynamically filled via JS -->
-        </div>
+        <div class="items-grid" id="uploadedItems"></div>
       </section>
 
       <!-- Color Palette -->
@@ -56,11 +49,11 @@
         <h2>Harmony Score</h2>
         <div class="score-dial">
           <div class="dial-fill" id="dialFill"></div>
-          <span class="score-value" id="scoreValue">75</span>
+          <span class="score-value" id="scoreValue">--</span>
         </div>
         <div class="scheme-info">
-          <p class="scheme-name" id="schemeName">Triadic Scheme</p>
-          <p class="scheme-rationale" id="rationale">Well-balanced but could use more contrast.</p>
+          <p class="scheme-name" id="schemeName">--</p>
+          <p class="scheme-rationale" id="rationale">--</p>
         </div>
       </section>
 
@@ -73,20 +66,18 @@
             <span>Warm</span>
           </div>
           <div class="meter">
-            <div class="warm-fill" id="warmFill" style="width: 72%"></div>
+            <div class="warm-fill" id="warmFill" style="width: 0%"></div>
           </div>
-          <p class="temperature-tip" id="temperatureTip">72% warm – Add a cool accent for balance.</p>
+          <p class="temperature-tip" id="temperatureTip">--</p>
         </div>
       </section>
 
-      <!-- AI Suggestions (Conditional) -->
-      <section class="ai-suggestions card" id="suggestionsSection">
+      <!-- ✅ AI Suggestions (Dynamic from Gemini) -->
+      <section class="ai-suggestions card" id="suggestionsSection" style="display: none;">
         <h2>AI Suggestions</h2>
         <div class="suggestion-content">
           <div class="accent-swatches" id="accentSwatches"></div>
-          <p class="suggestion-text" id="suggestionText">
-            Try adding a <strong>gold belt (#FFD700)</strong> or <strong>lavender scarf (#9370DB)</strong>.
-          </p>
+          <p class="suggestion-text" id="suggestionText"></p>
         </div>
       </section>
     </main>

@@ -1,60 +1,48 @@
-const axios = require("axios"); // For making HTTP requests
-// No dotenv.config() here, as it's handled by server.js
+const axios = require("axios");
 
-// Get the Gemini API key from environment variables
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro-latest:generateContent";
 
 /**
- * Analyzes outfit colors using the Gemini API to provide harmony score,
- * classical color scheme, rationale, accent color suggestions, and warm/cool balance.
- * @param {string[]} dominantColors - An array of hex color strings (e.g., ["#FF0000", "#00FF00"]).
- * @returns {Promise<Object>} An object containing harmonyScore, classicalScheme, rationale, accentColors, accentTip, warmCoolBalance.
- * @throws {Error} If the API key is not configured or the API call fails.
+ * Analyze outfit colors using Gemini to return harmony data.
+ * @param {string[]} dominantColors - Array of hex colors
+ * @returns {Promise<Object>} Parsed structured analysis
  */
 async function analyzeOutfitColors(dominantColors) {
   if (!GEMINI_API_KEY) {
     throw new Error("Gemini API key is not configured. Please check your .env file.");
   }
+
   if (!dominantColors || dominantColors.length === 0) {
     throw new Error("No dominant colors provided for Gemini analysis.");
   }
 
-  // Construct a detailed prompt for Gemini 1.5 Pro
-  const prompt = `Analyze the color harmony of an outfit with the following dominant colors (in hex codes): ${dominantColors.join(", ")}.
-  Provide the following information in a JSON format:
-  {
-    "harmonyScore": [integer 0-100, where 100 is perfect harmony],
-    "classicalScheme": "[name of the closest classical color scheme, e.g., 'Monochromatic', 'Analogous', 'Complementary', 'Triadic', 'Split Complementary', 'Tetradic', 'Neutral', 'Achromatic', 'No Clear Scheme']",
-    "rationale": "[brief explanation of why the colors work or don't work together, referencing the classical scheme or general color theory principles]",
-    "accentColors": [array of 1-3 suggested hex codes for accent colors if harmonyScore is less than 80, otherwise an empty array],
-    "accentTip": "[a brief tip on how to use the accent colors, if accentColors is not empty, otherwise an empty string]",
-    "warmCoolBalance": [integer percentage 0-100, where 0 is purely cool, 50 is balanced, and 100 is purely warm]
-  }
-  Focus on practical fashion advice.`;
+  // ✅ Prompt using markdown code block for reliable JSON
+  const prompt = `
+You are a fashion color consultant AI. Analyze the color harmony of the following outfit colors using classical color theory:
+
+Colors: ${dominantColors.join(", ")}
+
+Respond ONLY with valid JSON inside a markdown \`\`\`json block:
+
+\`\`\`json
+{
+  "harmonyScore": integer (0–100),
+  "classicalScheme": string (e.g., "Analogous", "Triadic", etc.),
+  "rationale": string (1–2 sentence explanation),
+  "accentColors": array of 1–3 hex codes (only if harmonyScore < 80, else empty array),
+  "accentTip": string (tip only if accentColors exist, else empty string),
+  "warmCoolBalance": integer (0–100, where 0 = cool, 50 = balanced, 100 = warm)
+}
+\`\`\`
+
+ONLY include the JSON. Do NOT explain anything else.
+  `;
 
   const payload = {
     contents: [{
       parts: [{ text: prompt }]
-    }],
-    generationConfig: {
-      responseMimeType: "application/json", // Request JSON output
-      responseSchema: { // Define the schema for structured output
-        type: "OBJECT",
-        properties: {
-          "harmonyScore": { "type": "INTEGER" },
-          "classicalScheme": { "type": "STRING" },
-          "rationale": { "type": "STRING" },
-          "accentColors": {
-            "type": "ARRAY",
-            "items": { "type": "STRING" }
-          },
-          "accentTip": { "type": "STRING" },
-          "warmCoolBalance": { "type": "INTEGER" }
-        },
-        "required": ["harmonyScore", "classicalScheme", "rationale", "accentColors", "accentTip", "warmCoolBalance"]
-      }
-    }
+    }]
   };
 
   try {
@@ -69,11 +57,20 @@ async function analyzeOutfitColors(dominantColors) {
     );
 
     const result = response.data;
-    if (result.candidates && result.candidates.length > 0 &&
-        result.candidates[0].content && result.candidates[0].content.parts &&
-        result.candidates[0].content.parts.length > 0) {
-      const jsonString = result.candidates[0].content.parts[0].text;
-      const parsedJson = JSON.parse(jsonString);
+
+    if (
+      result.candidates &&
+      result.candidates.length > 0 &&
+      result.candidates[0].content &&
+      result.candidates[0].content.parts &&
+      result.candidates[0].content.parts.length > 0
+    ) {
+      const raw = result.candidates[0].content.parts[0].text.trim();
+
+      // ✅ Remove ```json ... ``` block and parse
+      const cleanJson = raw.replace(/^```json/, "").replace(/```$/, "").trim();
+      const parsedJson = JSON.parse(cleanJson);
+
       return parsedJson;
     } else {
       throw new Error("Gemini API response structure is unexpected or content is missing.");

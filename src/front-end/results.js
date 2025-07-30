@@ -1,13 +1,15 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const result = JSON.parse(sessionStorage.getItem("fitpaletteResults"));
-  if (!result) {
+  if (!result || !result.dominantColors) {
     alert("No result data found.");
     return;
   }
 
-  // 1. Fill uploadedItems with placeholder visuals
+  const dominantColors = result.dominantColors;
+
+  // Show uploaded items
   const uploadedItemsEl = document.getElementById("uploadedItems");
-  result.dominantColors.forEach((hex, index) => {
+  dominantColors.forEach((hex, index) => {
     const itemEl = document.createElement("div");
     itemEl.className = "item";
     itemEl.style.background = hex;
@@ -15,11 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
     uploadedItemsEl.appendChild(itemEl);
   });
 
-  // 2. Show color palette
+  // Show palette
   const swatchesEl = document.getElementById("colorSwatches");
   const labelsEl = document.getElementById("colorLabels");
 
-  result.dominantColors.forEach((hex, index) => {
+  dominantColors.forEach((hex, index) => {
     const swatch = document.createElement("div");
     swatch.className = "swatch";
     swatch.style.backgroundColor = hex;
@@ -30,36 +32,53 @@ document.addEventListener("DOMContentLoaded", () => {
     labelsEl.appendChild(label);
   });
 
-  // 3. Harmony Score
-  const score = Math.floor(Math.random() * 21) + 70; // Generate a fake 70–90 score
-  document.getElementById("scoreValue").textContent = score;
-  document.getElementById("dialFill").style.setProperty("--score", score);
-  document.documentElement.style.setProperty("--score", score);
+  // Fetch Gemini Analysis
+  try {
+    const res = await fetch("http://localhost:4000/api/gemini", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ colors: dominantColors })
+    });
 
-  // 4. Scheme Label
-  document.getElementById("schemeName").textContent = result.label || "Unknown Label";
+    const data = await res.json();
+    const geminiAnalysis = data.analysis;
 
-  // 5. Rationale: Show safeSearch data
-  const rationale = `SafeSearch – Adult: ${result.safeSearch.adult}, Racy: ${result.safeSearch.racy}`;
-  document.getElementById("rationale").textContent = rationale;
+    // Score + Scheme + Rationale
+    document.getElementById("scoreValue").textContent = geminiAnalysis.harmonyScore;
+    document.getElementById("dialFill").style.setProperty("--score", geminiAnalysis.harmonyScore);
+    document.getElementById("schemeName").textContent = geminiAnalysis.classicalScheme + " Scheme";
+    document.getElementById("rationale").textContent = geminiAnalysis.rationale;
 
-  // 6. Warm/Cool Balance (random filler logic for now)
-  const warmPercentage = Math.floor(Math.random() * 41) + 40; // 40–80%
-  document.getElementById("warmFill").style.width = `${warmPercentage}%`;
-  document.getElementById("temperatureTip").textContent = 
-    `${warmPercentage}% warm – ${warmPercentage > 60 ? "Add a cool accent for balance" : "Well-balanced temperature"}`;
+    // Warm/Cool Balance
+    document.getElementById("warmFill").style.width = `${geminiAnalysis.warmCoolBalance}%`;
+    document.getElementById("temperatureTip").textContent =
+      `${geminiAnalysis.warmCoolBalance}% warm – ${
+        geminiAnalysis.warmCoolBalance > 60
+          ? "Add a cool accent for balance"
+          : "Well-balanced temperature"
+      }`;
 
-  // 7. Optional suggestions
-  if (score < 80) {
-    document.getElementById("suggestionsSection").style.display = "block";
-    document.getElementById("accentSwatches").innerHTML = `
-      <div class="swatch" style="background-color:#FFD700" title="Gold belt"></div>
-      <div class="swatch" style="background-color:#9370DB" title="Lavender scarf"></div>
-    `;
-    document.getElementById("suggestionText").innerHTML = `
-      Try adding a <strong>gold belt (#FFD700)</strong> or <strong>lavender scarf (#9370DB)</strong>.
-    `;
-  } else {
-    document.getElementById("suggestionsSection").style.display = "none";
+    // Handle Suggestions (REAL or FALLBACK)
+    const suggestionsEl = document.getElementById("suggestionsSection");
+    suggestionsEl.style.display = "block";
+
+    if (geminiAnalysis.accentColors.length > 0 && geminiAnalysis.accentTip) {
+      // Real Gemini Suggestions
+      document.getElementById("accentSwatches").innerHTML = geminiAnalysis.accentColors
+        .map(color => `<div class="swatch" style="background-color:${color}" title="${color}"></div>`)
+        .join("");
+      document.getElementById("suggestionText").textContent = geminiAnalysis.accentTip;
+    } else {
+      // Fallback
+      document.getElementById("accentSwatches").innerHTML = `
+        <div class="swatch" style="background-color:#FFD700" title="Gold belt"></div>
+        <div class="swatch" style="background-color:#9370DB" title="Lavender scarf"></div>
+      `;
+      document.getElementById("suggestionText").textContent =
+        "Try adding a gold belt or lavender scarf for contrast!";
+    }
+  } catch (err) {
+    console.error("Gemini fetch failed:", err);
+    alert("Could not load Gemini analysis.");
   }
 });
