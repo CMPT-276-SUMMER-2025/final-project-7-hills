@@ -69,6 +69,7 @@ ONLY include the JSON. Do NOT explain anything else.
 
       // ✅ Remove ```json ... ``` block and parse
       const cleanJson = raw.replace(/^```json/, "").replace(/```$/, "").trim();
+      console.log("Gemini raw output:", raw); // <-- Log Gemini's output
       const parsedJson = JSON.parse(cleanJson);
 
       return parsedJson;

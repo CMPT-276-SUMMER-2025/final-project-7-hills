@@ -121,13 +121,14 @@ updateLayout();
 
 /* ---------- Next button ---------- */
 nextBtn.addEventListener("click", async () => {
-  if (!nextBtn.disabled) {
-    const formData = new FormData();
-    const dz = document.querySelector(".dropzone.has-image");
+  if (nextBtn.disabled) return;
+
+  if (currentMode === "single") {
+    const dz = document.querySelector(".dropzone.single.has-image");
     if (!dz) return;
 
-    const label = dz.dataset.label;
-    const base64Image = dz.style.backgroundImage.slice(5, -2);
+    const label = dz.dataset.label || "Outfit";
+    const base64Image = dz.style.backgroundImage.slice(5, -2); // strip url("...")
 
     const byteString = atob(base64Image.split(",")[1]);
     const mimeString = base64Image.split(",")[0].split(":")[1].split(";")[0];
@@ -138,12 +139,50 @@ nextBtn.addEventListener("click", async () => {
     }
     const blob = new Blob([ab], { type: mimeString });
 
-    formData.append("image", blob, `${label || "item"}.png`);
+    const formData = new FormData();
+    formData.append("image", blob, `${label}.png`);
 
     try {
       const response = await fetch("http://localhost:4000/api/vision", {
         method: "POST",
         body: formData,
+      });
+
+      const result = await response.json();
+      sessionStorage.setItem("fitpaletteResults", JSON.stringify(result));
+      sessionStorage.setItem("fitpaletteImage", base64Image); // optional
+      window.location.href = "results.html";
+    } catch (err) {
+      console.error("API upload failed:", err);
+      alert("Image analysis failed. Please try again.");
+    }
+
+  } else {
+    // MULTIPLE MODE
+    const dropzonesArr = [...document.querySelectorAll(".dropzone:not(.single)")];
+    const items = [];
+
+    for (const dz of dropzonesArr) {
+      if (!dz.classList.contains("has-image")) continue;
+
+      const label = dz.dataset.label;
+      const base64Image = dz.style.backgroundImage.slice(5, -2); // strip url("...")
+
+      if (base64Image.startsWith("data:")) {
+        items.push({
+          label,
+          image: base64Image.split(",")[1], // raw base64 only
+        });
+      }
+    }
+
+    if (items.length === 0) return alert("Please upload at least one item.");
+
+    try {
+      const response = await fetch("http://localhost:4000/api/vision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items }),
       });
 
       const result = await response.json();

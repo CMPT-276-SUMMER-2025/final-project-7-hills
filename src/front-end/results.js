@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   const dominantColors = result.dominantColors;
+  const labels = result.labels || []; // will be undefined in full outfit mode
+  const isItemByItem = Array.isArray(labels) && labels.length === dominantColors.length;
 
   // Show uploaded items
   const uploadedItemsEl = document.getElementById("uploadedItems");
@@ -13,11 +15,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const itemEl = document.createElement("div");
     itemEl.className = "item";
     itemEl.style.background = hex;
-    itemEl.setAttribute("data-label", `Item ${index + 1}`);
+
+    const labelText = isItemByItem ? labels[index] : `Color ${index + 1}`;
+    itemEl.setAttribute("data-label", labelText);
     uploadedItemsEl.appendChild(itemEl);
   });
 
-  // Show palette
+  // Show color swatches + labels
   const swatchesEl = document.getElementById("colorSwatches");
   const labelsEl = document.getElementById("colorLabels");
 
@@ -27,8 +31,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     swatch.style.backgroundColor = hex;
     swatchesEl.appendChild(swatch);
 
+    const labelText = isItemByItem
+      ? `${labels[index]}`
+      : `Color ${index + 1}`;
     const label = document.createElement("div");
-    label.innerHTML = `<span style="color:${hex}">⬤</span> ${hex} <small>Color ${index + 1}</small>`;
+    label.innerHTML = `<span style="color:${hex}">⬤</span> ${hex} <small>${labelText}</small>`;
     labelsEl.appendChild(label);
   });
 
