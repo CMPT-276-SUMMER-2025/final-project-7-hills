@@ -1,97 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FitPalette – Harmony Results</title>
-  <link rel="stylesheet" href="results.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-</head>
-<body>
-    <div class="bg-pattern" aria-hidden="true"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitPalette – Harmony Results</title>
 
-  
-  <div class="results-container">
-    <!-- Header -->
-    <!-- Updated Header in results.html -->
-     <button class="back-button" onclick="window.location.href='home.html'">
-  <svg class="back-icon" viewBox="0 0 24 24">
-    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-  </svg>
-  <span>Back to Upload</span>
-</button>
-<header class="results-header">
-  <div class="brand-title">
-    <h1>FitPalette</h1>
-    <p class="tagline">Your Outfit Harmony</p>
-  </div>
-</header>
-<header class="results-header">
-  
-  
-  
-</header>
+    <!-- page-level class lets us target styles easily -->
+    <link rel="stylesheet" href="results.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+  </head>
 
-    <!-- Main Results Grid -->
-    <main class="results-grid">
-      <!-- Uploaded Items -->
-      <section class="outfit-items card">
-        <h2>Your Outfit</h2>
-        <div class="items-grid" id="uploadedItems">
-          <!-- Dynamically filled via JS -->
-        </div>
-      </section>
+  <!-- add `results` class so CSS can override background -->
+  <body class="results">
+    <!-- decorative faded icons (same set as home page) -->
+    <div class="bg-icons" aria-hidden="true">
+      <img
+        src="../../assets/back_dress.png"
+        class="bg-icon"
+        style="top: 6%; left: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_dress.png"
+        class="bg-icon"
+        style="top: 12%; right: 5%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_dress.png"
+        class="bg-icon"
+        style="bottom: 8%; left: 16%; width: 40px"
+        alt=""
+      />
 
-      <!-- Color Palette -->
-      <section class="color-palette card">
-        <h2>Color Palette</h2>
-        <div class="palette-display">
-          <div class="swatches" id="colorSwatches"></div>
-          <div class="palette-labels" id="colorLabels"></div>
-        </div>
-      </section>
+      <img
+        src="../../assets/back_hanger.png"
+        class="bg-icon"
+        style="top: 25%; right: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hanger.png"
+        class="bg-icon"
+        style="top: 48%; right: 6%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hanger.png"
+        class="bg-icon"
+        style="bottom: 42%; left: 10%; width: 40px"
+        alt=""
+      />
 
-      <!-- Harmony Score -->
-      <section class="harmony-score card">
-        <h2>Harmony Score</h2>
-        <div class="score-dial">
-          <div class="dial-fill" id="dialFill"></div>
-          <span class="score-value" id="scoreValue">75</span>
-        </div>
-        <div class="scheme-info">
-          <p class="scheme-name" id="schemeName">Triadic Scheme</p>
-          <p class="scheme-rationale" id="rationale">Well-balanced but could use more contrast.</p>
-        </div>
-      </section>
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="top: 8%; right: 12%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="top: 8%; left: 18%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="bottom: 10%; right: 19%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hat.png"
+        class="bg-icon"
+        style="bottom: 30%; left: 22%; width: 40px"
+        alt=""
+      />
 
-      <!-- Temperature Balance -->
-      <section class="temperature-balance card">
-        <h2>Warm-Cool Balance</h2>
-        <div class="meter-container">
-          <div class="meter-labels">
-            <span>Cool</span>
-            <span>Warm</span>
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="top: 28%; left: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="top: 20%; right: 24%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="top: 70%; left: 4%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_hoodie.png"
+        class="bg-icon"
+        style="bottom: 12%; right: 8%; width: 40px"
+        alt=""
+      />
+
+      <img
+        src="../../assets/back_shoes.png"
+        class="bg-icon"
+        style="top: 38%; right: 12%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_shoes.png"
+        class="bg-icon"
+        style="top: 18%; left: 32%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_shoes.png"
+        class="bg-icon"
+        style="top: 52%; right: 21%; width: 40px"
+        alt=""
+      />
+
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="top: 4%; right: 30%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="top: 34%; left: 20%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="top: 88%; left: 30%; width: 40px"
+        alt=""
+      />
+      <img
+        src="../../assets/back_winter-hat.png"
+        class="bg-icon"
+        style="bottom: 26%; left: 80%; width: 40px"
+        alt=""
+      />
+    </div>
+
+    <div class="results-container">
+      <!-- Back button (unchanged) -->
+      <button class="back-button" onclick="window.location.href='home.html'">
+        <svg class="back-icon" viewBox="0 0 24 24">
+          <path
+            d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+          />
+        </svg>
+        <span>Back to Upload</span>
+      </button>
+
+      <!-- Logo bar (matches page-2) -->
+      <header class="results-header">
+        <img
+          src="../../assets/FitPalette_logo.png"
+          alt="FitPalette logo"
+          class="results-logo"
+        />
+      </header>
+
+      <!-- Main Results Grid -->
+      <main class="results-grid">
+        <!-- Uploaded Items -->
+        <section class="outfit-items card">
+          <h2>Your Outfit</h2>
+          <div class="items-grid" id="uploadedItems"></div>
+        </section>
+
+        <!-- Color Palette -->
+        <section class="color-palette card">
+          <h2>Color Palette</h2>
+          <div class="palette-display">
+            <div class="swatches" id="colorSwatches"></div>
+            <div class="palette-labels" id="colorLabels"></div>
           </div>
-          <div class="meter">
-            <div class="warm-fill" id="warmFill" style="width: 72%"></div>
+        </section>
+
+        <!-- Harmony Score -->
+        <section class="harmony-score card">
+          <h2>Harmony Score</h2>
+          <div class="score-dial">
+            <div class="dial-fill" id="dialFill"></div>
+            <span class="score-value" id="scoreValue">75</span>
           </div>
-          <p class="temperature-tip" id="temperatureTip">72% warm – Add a cool accent for balance.</p>
-        </div>
-      </section>
+          <div class="scheme-info">
+            <p class="scheme-name" id="schemeName">Triadic Scheme</p>
+            <p class="scheme-rationale" id="rationale">
+              Well-balanced but could use more contrast.
+            </p>
+          </div>
+        </section>
 
-      <!-- AI Suggestions (Conditional) -->
-      <section class="ai-suggestions card" id="suggestionsSection">
-        <h2>AI Suggestions</h2>
-        <div class="suggestion-content">
-          <div class="accent-swatches" id="accentSwatches"></div>
-          <p class="suggestion-text" id="suggestionText">
-            Try adding a <strong>gold belt (#FFD700)</strong> or <strong>lavender scarf (#9370DB)</strong>.
-          </p>
-        </div>
-      </section>
-    </main>
-  </div>
+        <!-- Temperature Balance -->
+        <section class="temperature-balance card">
+          <h2>Warm-Cool Balance</h2>
+          <div class="meter-container">
+            <div class="meter-labels"><span>Cool</span><span>Warm</span></div>
+            <div class="meter"><div class="warm-fill" id="warmFill"></div></div>
+            <p class="temperature-tip" id="temperatureTip"></p>
+          </div>
+        </section>
 
-  <script src="results.js"></script>
-</body>
+        <!-- AI Suggestions -->
+        <section class="ai-suggestions card" id="suggestionsSection">
+          <h2>AI Suggestions</h2>
+          <div class="suggestion-content">
+            <div class="accent-swatches" id="accentSwatches"></div>
+            <p class="suggestion-text" id="suggestionText"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="results.js"></script>
+  </body>
 </html>
