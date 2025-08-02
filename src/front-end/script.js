@@ -58,3 +58,4 @@
     if (e.target === infoModal) infoModal.classList.remove("open"); // backdrop click
   });
 })();
+a
