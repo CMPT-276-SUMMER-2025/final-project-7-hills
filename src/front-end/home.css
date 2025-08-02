@@ -300,3 +300,111 @@ body.home {
 .next-btn {
   transform: none;
 } /* no offset in default state */
+
+/* === EXACT results-page back button styling =============== */
+.back-button {
+  position: fixed;
+  left: 2rem;
+  top: 2rem;
+
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(39, 85, 89, 0.15);
+  border-radius: 9999px; /* nice pill shape */
+  padding: 0.75rem 1.7rem;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--brand-green);
+
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(39, 85, 89, 0.1);
+  backdrop-filter: blur(4px);
+
+  transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+  animation: pulse-gentle 2s infinite;
+}
+
+.back-button:hover {
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(39, 85, 89, 0.14);
+  transform: translateX(-4px);
+}
+
+.back-icon {
+  width: 22px;
+  height: 22px;
+  fill: var(--brand-green);
+  transition: transform 0.25s;
+}
+
+.back-button:hover .back-icon {
+  transform: translateX(-2px);
+}
+
+/* --- GLOBAL FONT OVERRIDE ---------------------------------- */
+/* 1) Load “Bree Serif” from Google Fonts, 2) apply to all text */
+@import url("https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap");
+html,
+body,
+button,
+input,
+textarea,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+label,
+a,
+small {
+  font-family: "Bree Serif", serif !important;
+}
+
+/* === ICON WOBBLE ON HOVER ================================== */
+/* Trigger: when the cursor is over the entire drop-zone        */
+.dropzone:hover .item-icon {
+  animation: icon-wobble 0.7s ease-in-out;
+}
+
+/* Keyframes for a gentle left-right wiggle + slight lift */
+@keyframes icon-wobble {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+  40% {
+    transform: translateY(-3px) rotate(6deg);
+  }
+  60% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  80% {
+    transform: translateY(-1px) rotate(4deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* ─── Match page-3 card colour on the upload boxes ───────────── */
+.dropzone {
+  /* translucent bluish tint + frosted-glass blur */
+  background: rgba(97, 132, 188, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2); /* same subtle border */
+  backdrop-filter: blur(16px); /* soft glass effect */
+}
+
+.dropzone:hover {
+  /* a touch more opacity on hover, like page-3 cards */
+  background: rgba(97, 132, 188, 0.18);
+}
