@@ -1,10 +1,10 @@
 /* ===== ROOT VARIABLES ===== */
 :root {
   --brand-green: #275559;
-  --accent-orange: #FF8402;
-  --danger-red: #C94141;
-  --cool-color: #1E90FF;
-  --warm-color: #FF8402;
+  --accent-orange: #ff8402;
+  --danger-red: #c94141;
+  --cool-color: #1e90ff;
+  --warm-color: #ff8402;
   --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   --bg-color: #f8f9fa;
   --accent-light: rgba(39, 85, 89, 0.03);
@@ -17,13 +17,16 @@
 /* ===== BASE STYLES ===== */
 body {
   background: 
-    /* Dots */
-    radial-gradient(circle at 1px 1px, var(--accent-light) 1px, transparent 0),
+    /* Dots */ radial-gradient(
+      circle at 1px 1px,
+      var(--accent-light) 1px,
+      transparent 0
+    ),
     /* Fluid Shapes */
-    radial-gradient(circle at 70% 30%, var(--accent-light), transparent 70%),
+      radial-gradient(circle at 70% 30%, var(--accent-light), transparent 70%),
     var(--bg-color);
   background-size: 40px 40px, auto;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   color: #333;
   line-height: 1.6;
   margin: 0;
@@ -61,7 +64,7 @@ body {
   font-size: 1.25rem;
   margin-top: 0;
   color: var(--brand-green);
-  border-bottom: 2px solid #EEE;
+  border-bottom: 2px solid #eee;
   padding-bottom: 0.5rem;
 }
 
@@ -94,7 +97,7 @@ body {
   border: 1px solid rgba(39, 85, 89, 0.15);
   border-radius: 50px;
   padding: 0.65rem 1.25rem;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--brand-green);
@@ -196,8 +199,12 @@ body {
 /* Harmony Score */
 .harmony-score {
   grid-column: span 4;
-  background: var(--card-bg), 
-              radial-gradient(circle at 70% 30%, rgba(39, 85, 89, 0.05) 0%, transparent 50%);
+  background: var(--card-bg),
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(39, 85, 89, 0.05) 0%,
+      transparent 50%
+    );
 }
 .score-dial {
   width: 150px;
@@ -321,22 +328,43 @@ body {
 
 /* ===== ANIMATIONS ===== */
 @keyframes fillDial {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(calc(var(--score) * 1.8deg)); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(calc(var(--score) * 1.8deg));
+  }
 }
 @keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 @keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 @keyframes pulse-gentle {
-  0% { box-shadow: 0 2px 8px rgba(39, 85, 89, 0.1); }
-  50% { box-shadow: 0 2px 12px rgba(39, 85, 89, 0.2); }
-  100% { box-shadow: 0 2px 8px rgba(39, 85, 89, 0.1); }
+  0% {
+    box-shadow: 0 2px 8px rgba(39, 85, 89, 0.1);
+  }
+  50% {
+    box-shadow: 0 2px 12px rgba(39, 85, 89, 0.2);
+  }
+  100% {
+    box-shadow: 0 2px 8px rgba(39, 85, 89, 0.1);
+  }
 }
 
 /* ===== RESPONSIVE ===== */
@@ -368,8 +396,12 @@ body {
   transform: translateY(20px);
   animation: slideFade 0.6s ease-out forwards;
 }
-.card:nth-child(2) { animation-delay: 0.1s; }
-.card:nth-child(3) { animation-delay: 0.2s; }
+.card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.card:nth-child(3) {
+  animation-delay: 0.2s;
+}
 /* etc. */
 
 @keyframes slideFade {
@@ -379,6 +411,132 @@ body {
   }
 }
 .dial-fill {
-  background: conic-gradient(var(--brand-green) calc(var(--score) * 1%), #e4e8eb 0%);
+  background: conic-gradient(
+    var(--brand-green) calc(var(--score) * 1%),
+    #e4e8eb 0%
+  );
   border-radius: 50%;
+}
+
+/* --- GLOBAL FONT OVERRIDE ---------------------------------- */
+/* 1) Load “Bree Serif” from Google Fonts, 2) apply to all text */
+@import url("https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap");
+html,
+body,
+button,
+input,
+textarea,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+label,
+a,
+small {
+  font-family: "Bree Serif", serif !important;
+}
+
+/* === PAGE-3 DESIGN UPDATES ===================================== */
+
+/* 1) Same muted grey backdrop as pages 1-2 */
+body.results {
+  background: #c9cbc9;
+}
+
+/* 1b) faded icons already use .bg-icons / .bg-icon from styles.css */
+
+/* 2) FitPalette logo bar */
+.results-logo {
+  width: clamp(180px, 22vw, 260px);
+  display: block;
+  margin: 0 auto 1.5rem;
+}
+
+/* 3) shrink the three main cards a bit (span 3 cols instead of 4) */
+.outfit-items,
+.color-palette,
+.harmony-score {
+  grid-column: span 3.5;
+}
+.card {
+  padding: 1rem;
+} /* tighter padding everywhere */
+.score-dial {
+  width: 120px;
+  height: 120px;
+} /* dial downsized */
+
+/* 4) make hex labels selectable / copyable */
+.palette-labels,
+.palette-labels div {
+  user-select: text;
+  cursor: text;
+}
+.palette-labels div:hover {
+  text-decoration: underline;
+}
+
+/* 5) images already handled in JS */
+
+/* === tidy palette list + copy buttons ====================== */
+
+/* row layout */
+.hex-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* hex code text */
+.hex-code {
+  font-weight: 500;
+  cursor: default;
+}
+
+/* copy button style */
+.copy-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  padding: 0.1rem 0.45rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.copy-btn:hover {
+  background: #ffffff;
+}
+
+/* remove the underline we added earlier */
+.palette-labels div:hover {
+  text-decoration: none;
+}
+
+/* —— 2a  Copy-button image size —— */
+.copy-btn img {
+  width: 16px; /* ← tweak here if you want bigger/smaller icon */
+  height: 16px;
+}
+
+/* —— 2b  Make outfit icons smaller —— */
+/* They’re background images inside .item squares. We just shrink the coverage. */
+.items-grid .item {
+  background-size: 50% auto; /* ← lower % for smaller, raise for bigger */
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* —— match copy-button colour to the big result cards ——— */
+.copy-btn {
+  background: rgba(189, 194, 199, 255); /* same tint as .card */
+  border: 1px solid rgba(189, 194, 199, 255);
+  backdrop-filter: blur(16px);
+}
+
+.copy-btn:hover {
+  background: rgba(97, 132, 188, 0.18); /* subtle hover lift */
 }
