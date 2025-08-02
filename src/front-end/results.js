@@ -1,10 +1,11 @@
-// Mock data for demonstration
+// ==================== FitPalette – results.js ====================
+// Mock data (swap with real data once your backend/localStorage is wired)
 const mockData = {
   items: [
-    { label: "Headwear", color: "#B22222", image: "assets/hat.png" },
-    { label: "Tops", color: "#1E90FF", image: "assets/polo.png" },
-    { label: "Bottoms", color: "#2E8B57", image: "assets/jeans.png" },
-    { label: "Footwear", color: "#F4A460", image: "assets/sneakers.png" }
+    { label: "Headwear", color: "#B22222", image: "../../assets/cap.png" },
+    { label: "Tops", color: "#1E90FF", image: "../../assets/tshirt.png" },
+    { label: "Bottoms", color: "#2E8B57", image: "../../assets/pants.png" },
+    { label: "Footwear", color: "#F4A460", image: "../../assets/shoe.png" },
   ],
   analysis: {
     score: 75,
@@ -13,68 +14,96 @@ const mockData = {
     warmPercentage: 72,
     suggestions: [
       { color: "#FFD700", name: "Gold belt" },
-      { color: "#9370DB", name: "Lavender scarf" }
-    ]
-  }
+      { color: "#9370DB", name: "Lavender scarf" },
+    ],
+  },
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Display uploaded items
+  /* ─── 1. Display outfit items ─────────────────────────────── */
   const uploadedItemsEl = document.getElementById("uploadedItems");
-  mockData.items.forEach(item => {
-    const itemEl = document.createElement("div");
-    itemEl.className = "item";
-    itemEl.style.backgroundImage = `url(${item.image})`;
-    itemEl.setAttribute("data-label", item.label);
-    uploadedItemsEl.appendChild(itemEl);
+  mockData.items.forEach((item) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.style.backgroundImage = `url(${item.image})`;
+    div.setAttribute("data-label", item.label);
+    uploadedItemsEl.appendChild(div);
   });
 
-  // 2. Show color palette
+  /* ─── 2. Colour palette with copy buttons ─────────────────── */
   const swatchesEl = document.getElementById("colorSwatches");
   const labelsEl = document.getElementById("colorLabels");
-  mockData.items.forEach(item => {
-    // Color swatch
+
+  mockData.items.forEach((item) => {
+    /* round swatch */
     const swatch = document.createElement("div");
     swatch.className = "swatch";
     swatch.style.backgroundColor = item.color;
     swatchesEl.appendChild(swatch);
 
-    // Color label (HEX + name)
-    const label = document.createElement("div");
-    label.innerHTML = `<span style="color:${item.color}">⬤</span> ${item.color} <small>${item.label}</small>`;
-    labelsEl.appendChild(label);
+    /* hex row */
+    const row = document.createElement("div");
+    row.className = "hex-row";
+    row.innerHTML = `
+      <span style="color:${item.color}">⬤</span>
+      <span class="hex-code">${item.color}</span>
+      <button class="copy-btn" data-hex="${item.color}" aria-label="Copy ${item.color}">
+      <img src="../../assets/copy.png" alt="Copy" />
+      </button>`;
+    labelsEl.appendChild(row);
   });
 
-  // 3. Update harmony score
+  /* copy-to-clipboard behaviour */
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const hex = btn.dataset.hex;
+      navigator.clipboard.writeText(hex).then(() => {
+        btn.textContent = "✓";
+        setTimeout(() => (btn.textContent = "📋"), 1200);
+      });
+    });
+  });
+
+  /* ─── 3. Harmony score dial ───────────────────────────────── */
   const score = mockData.analysis.score;
   document.getElementById("scoreValue").textContent = score;
-  document.getElementById("dialFill").style.background = `conic-gradient(
-    var(--brand-green) 0% ${score}%,
-    #EEE ${score}% 100%
-  )`;
+
+  // fill dial with conic gradient
+  document.getElementById(
+    "dialFill"
+  ).style.background = `conic-gradient(var(--brand-green) 0% ${score}%, #EEE ${score}% 100%)`;
+
   document.getElementById("schemeName").textContent = mockData.analysis.scheme;
-  document.getElementById("rationale").textContent = mockData.analysis.rationale;
+  document.getElementById("rationale").textContent =
+    mockData.analysis.rationale;
 
-  // 4. Temperature meter
-  const warmPercentage = mockData.analysis.warmPercentage;
-  document.getElementById("warmFill").style.width = `${100 - warmPercentage}%`;
-  document.getElementById("temperatureTip").textContent = 
-    `${warmPercentage}% warm – ${warmPercentage > 60 ? "Add a cool accent for balance" : "Well-balanced temperature"}`;
+  /* ─── 4. Warm–cool meter ─────────────────────────────────── */
+  const warmPct = mockData.analysis.warmPercentage;
+  document.getElementById("warmFill").style.width = `${100 - warmPct}%`;
+  document.getElementById("temperatureTip").textContent = `${warmPct}% warm – ${
+    warmPct > 60 ? "Add a cool accent for balance" : "Well-balanced temperature"
+  }`;
 
-  // 5. Show suggestions if score < 80
+  /* ─── 5. AI suggestions (if score < 80) ───────────────────── */
   if (score < 80) {
     document.getElementById("suggestionsSection").style.display = "block";
-    const suggestions = mockData.analysis.suggestions.map(s => 
-      `<div class="swatch" style="background-color:${s.color}" title="${s.name}"></div>`
-    ).join("");
-    document.getElementById("accentSwatches").innerHTML = suggestions;
+
+    // little colour swatches
+    document.getElementById("accentSwatches").innerHTML =
+      mockData.analysis.suggestions
+        .map(
+          (s) =>
+            `<div class="swatch" style="background-color:${s.color}" title="${s.name}"></div>`
+        )
+        .join("");
+
+    // descriptive sentence
+    const names = mockData.analysis.suggestions.map((s) => s.name).join(" or ");
+    document.getElementById(
+      "suggestionText"
+    ).textContent = `Try adding a ${names}.`;
   }
 });
 
-// In results.js
-document.documentElement.style.setProperty('--score', mockData.analysis.score);
-// Set the score variable (e.g., 75/100)
-document.documentElement.style.setProperty('--score', 75); 
-document.getElementById('dialFill').style.setProperty('--score', 75);
-
-
+/* expose score as a CSS variable if you want to use it elsewhere */
+document.documentElement.style.setProperty("--score", mockData.analysis.score);
