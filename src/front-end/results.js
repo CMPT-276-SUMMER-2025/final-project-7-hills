@@ -2,21 +2,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   const resultString = sessionStorage.getItem("fitpaletteResults");
   const result = JSON.parse(resultString);
 
-  // Check if result exists and has the expected top-level structure
-  // The backend now returns { message, originalImageMimeType, processedImagePreview, vision, gemini }
   if (!result || !result.vision || !result.gemini) {
     console.error("No complete analysis data found in sessionStorage:", result);
     alert("No complete analysis data found. Please try uploading an image again.");
     return;
   }
 
-  // Extract data from the new structure
-  // dominantColors now comes from result.vision
+  // Extract data from the new, nested structure
   const dominantColors = result.vision.dominantColors || [];
-  // geminiAnalysis now comes directly from result.gemini
-  const geminiAnalysis = result.gemini;
+  const labels = result.vision.labels || [];
+  const geminiAnalysis = result.gemini; // Access geminiAnalysis directly from the result object
 
-  // --- Show uploaded items (dominant colors from Vision) ---
+  // This logic is for the "Multiple Items" feature.
+  const isItemByItem = Array.isArray(labels) && labels.length === dominantColors.length;
+
+  // Show uploaded items (dominant colors)
   const uploadedItemsEl = document.getElementById("uploadedItems");
   if (uploadedItemsEl) {
     uploadedItemsEl.innerHTML = ''; // Clear existing content
@@ -24,31 +24,39 @@ document.addEventListener("DOMContentLoaded", async () => {
       const itemEl = document.createElement("div");
       itemEl.className = "item";
       itemEl.style.background = hex;
-      itemEl.setAttribute("data-label", `Color ${index + 1}`); // Changed label for clarity
+
+      // Use the actual label from vision.labels if available for item-by-item, else default
+      const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
+      itemEl.setAttribute("data-label", labelText);
       uploadedItemsEl.appendChild(itemEl);
     });
   }
 
-  // --- Show color palette ---
+  // Show color swatches + labels
   const swatchesEl = document.getElementById("colorSwatches");
   const labelsEl = document.getElementById("colorLabels");
+
   if (swatchesEl && labelsEl) {
     swatchesEl.innerHTML = ''; // Clear existing content
     labelsEl.innerHTML = ''; // Clear existing content
+
     dominantColors.forEach((hex, index) => {
       const swatch = document.createElement("div");
       swatch.className = "swatch";
       swatch.style.backgroundColor = hex;
       swatchesEl.appendChild(swatch);
 
+      // Use the actual label from vision.labels if available for item-by-item, else default
+      const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
       const label = document.createElement("div");
-      label.innerHTML = `<span style="color:${hex}">⬤</span> ${hex} <small>Color ${index + 1}</small>`;
+      label.innerHTML = `<span style="color:${hex}">⬤</span> ${hex} <small>${labelText}</small>`;
       labelsEl.appendChild(label);
     });
   }
 
   // --- Display Gemini Analysis (Directly from result object) ---
-  // No need for a new fetch call here!
+  // The 'fetch' block for Gemini is REMOVED here.
+  // Gemini analysis is now expected to be part of the 'result' object from sessionStorage.
   if (geminiAnalysis) {
     // Score + Scheme + Rationale
     const scoreValueEl = document.getElementById("scoreValue");
@@ -66,7 +74,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const temperatureTipEl = document.getElementById("temperatureTip");
 
     if (warmFillEl) warmFillEl.style.width = `${geminiAnalysis.warmCoolBalance}%`;
-    if (temperatureTipEl) temperatureTip.textContent =
+    if (temperatureTipEl) temperatureTipEl.textContent =
       `${geminiAnalysis.warmCoolBalance}% warm – ${
         geminiAnalysis.warmCoolBalance > 60
           ? "Add a cool accent for balance"
@@ -101,6 +109,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   } else {
     console.warn("Gemini analysis data not found in result object.");
-    // Optionally hide Gemini section or show a message if geminiAnalysis is missing
   }
 });
+

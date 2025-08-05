@@ -1,16 +1,20 @@
-require("dotenv").config({ path: "../../.env" });
+require("dotenv").config({ path: "../../.env" }); // Load environment variables from .env, specifying the path
 
 const express = require("express");
 const cors = require("cors");
-const processOutfitRoutes = require("./api/process-outfit");
+
+const processOutfitRoutes = require("./api/process-outfit"); 
 
 const app = express();
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+// Ensure payload limits are set for large image uploads
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
-// Central route for outfit processing
+// New central route for outfit processing
+
 app.use("/api/process-outfit", processOutfitRoutes);
 
 // Start the server

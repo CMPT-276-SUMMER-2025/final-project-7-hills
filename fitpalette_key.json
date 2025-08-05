@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "fitpalette",
+  "private_key_id": "4bc1fb09d8b0999f8594db8a6f007b9f09def578",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC5SCdCWI73C2gb\ndF0os+E9Ab63MFGuDYjhKOjJVYQwOdU6jZQv50PRPFIvteNjBM08ktHHUL0lZDzC\nz7QFDeC2SCx6fEYMe3baXZNE8F0RzcD8FqwkqMs1AWwIrLvp+Okb1vvMh3PAPkxJ\n9Nt5oQLXjp05o6AqMahKycCe5ohFPCULX9xT1FxUHgBaCv0wKLfXHNLUrxv3lN68\n8nuDO0WmAMyCCPN3SqV+Rwr84M8lLCDoLeHnfUx1uza726wqrIZksIkkCQrDw7sf\nEGVygNFp+Jl1LtP1+j/7TPpVQRX0SHL/uOshGtl22Bo8V4PM4v15LoB4w0qRvySi\nT+YefaZlAgMBAAECggEAFMo/m3535kkZoLEFLgbHIJMUTRZnJ+ZdZFR0kHjfyRCI\nOFaAGQL0dWM1HqTkc60rgV9BGkIZQzuU5NAtFT8aJqIBGapdqtNkwfprhroI23FQ\ntQivPrrQ+GzlLDEDseyL7aOJJAlT5++lnEvVH7f9K2ZVhozxcSKazW+HhVz9T/VP\njwz6xqAdju+ycJlJwJ/JHksaIKRUbjI4Tr/U4WMEN3s9nuVwVa/ffxLCHX9veU45\n93y4Qf35TrFyVhk6oVLtC081GNH1bIRLCyehBpahCRZneb6xGk262621D2kgtRum\n8+uFV3RfZ0EaSaQZnCvwhPMS6KwQh0dMYuarJQ0PeQKBgQDjwAvYiJgOqQAFshYH\nK9JvWZmAsXTtGMpE4/mDrsmr7G77M8yoY7tBtcdHx0LuCc2hPecXvRoesQMREfQq\nQkke4S+YK7UKXG0Z6qHCEdLGOc67Vfby9W9jWZVqi31hDw0GdNQ2t+krn39YOltN\nYk/9Z90BBg7ZgEkNnfQ/P5b32QKBgQDQQ5KLI9PeguirKTBqqrhx7nHW1UaOaVAA\nRlSCyKMm6hct8dnES/UR2si0cukVU1KeRmcRyMQaVCdukUf5BAkxdag2cgnKev/t\nin/PzJMloQ+/ZR+98kiyGCwABLrRE436m8c36iylG41f/orvCH92x/CTtXm7kCGj\nd+65FBq3bQKBgCvOvviRnZ4ER+rQjIgol7uvYmVsvO72O8HwkAgSUNxvCBHtrsod\nFOHY01ItM+SRoioHvDHGwAVzSwG3kF2ojmQQMJV2osYxbRL1HNQ1lXNnnypNqMin\nCRv1GVZ7KkzHFlxNkJxN1936OgaAgxtpc7VsiwgtYCHaGTMzVM3tr15RAoGADXEv\nFjf7xtLgPZvs+hWGziO7yUf+w9ZcSYhAkChvD2XwlRCVI6xbZwmeBreb/7pfDMQy\nht1UevaPjP1njdUK2txjPRBjPWRu/GACG+FyZe1dXNckE1h+BLC2tlGX1ULT2ScQ\n1rUQqJ98ooOFaCQ+ReZlysLd1pNY+HoXOG7pwokCgYA8xbtk1/fcvlyzTDS0Gg6/\nYv7klSEcsiFdcDfbHj/Miov6Oc32FEIcbS6M9CMLARIVPyrcHwr3qaDJFMPQkC6r\nWvcgXLOsnzcibzd4a93MR9qnWh3LuXh8WvH49mNhPPrCnAhCou7ooLfi178eU1aS\nQqIOugW8CzCEinZclEp49w==\n-----END PRIVATE KEY-----\n",
+  "client_email": "fitpalette@fitpalette.iam.gserviceaccount.com",
+  "client_id": "103445752163510046354",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/fitpalette%40fitpalette.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

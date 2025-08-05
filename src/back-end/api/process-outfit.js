@@ -1,93 +1,185 @@
 const express = require("express");
-const multer = require("multer"); // For handling image uploads
+const multer = require("multer");
+const axios = require("axios");
+require("dotenv").config({ path: "../../.env" });
+
+// Import necessary services
+const geminiService = require("../services/geminiService");
+const photoRoomService = require("../services/photoRoomService");
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage() }); // Store uploaded files in memory
+const upload = multer({ storage: multer.memoryStorage() });
 
-// Import service modules
-const photoRoomService = require("../services/photoRoomService");
-const visionService = require("../services/visionService");
-const geminiService = require("../services/geminiService");
+/* ---------- Helper: RGB to Hex ---------- */
+function rgbToHex({ red = 0, green = 0, blue = 0 }) {
+  return (
+    "#" +
+    [red, green, blue]
+      .map((val) => Math.round(val).toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
 
-// Main route for processing an outfit
+/* ---------- Helper: Check for white/near-white color ---------- */
+const isWhiteOrNearWhite = (r, g, b) => {
+  const threshold = 240;
+  return r > threshold && g > threshold && b > threshold;
+};
+
+/* ---------- POST /api/process-outfit ---------- */
 router.post("/", upload.single("image"), async (req, res) => {
-  console.log("--- API Call Received: /api/process-outfit ---");
   try {
-    if (!req.file) {
-      console.log("Error: No image uploaded.");
-      return res.status(400).json({ error: "No image uploaded." });
+    const apiKey = process.env.VISION_API_KEY;
+
+    /* --------- MULTIPLE ITEMS (JSON) --------- */
+    // This block will NOT use PhotoRoom, as per your requirement.
+    if (req.body.items) {
+      const items = typeof req.body.items === "string"
+        ? JSON.parse(req.body.items)
+        : req.body.items;
+
+      const allDominantColorsFromItems = [];
+      const allLabelsFromItems = [];
+      const allSafeSearchFromItems = [];
+
+      for (const { label, image } of items) {
+        const response = await axios.post(
+          `https://vision.googleapis.com/v1/images:annotate?key=${apiKey}`,
+          {
+            requests: [
+              {
+                image: { content: image },
+                features: [
+                  { type: "IMAGE_PROPERTIES" },
+                  { type: "LABEL_DETECTION" },
+                  { type: "SAFE_SEARCH_DETECTION" },
+                ],
+              },
+            ],
+          }
+        );
+
+        const annotations = response.data.responses[0];
+        const colorData = annotations.imagePropertiesAnnotation?.dominantColors?.colors?.[0]?.color;
+        const topLabel = annotations.labelAnnotations?.[0]?.description || "Unknown";
+        const safeSearchItem = annotations.safeSearchAnnotation || {};
+
+        if (colorData) {
+          allDominantColorsFromItems.push(rgbToHex(colorData));
+        }
+        allLabelsFromItems.push(label || topLabel);
+        allSafeSearchFromItems.push(safeSearchItem);
+      }
+
+      let geminiAnalysis;
+      try {
+        geminiAnalysis = await geminiService.analyzeOutfitColors(allDominantColorsFromItems);
+      } catch (geminiError) {
+        console.error("Gemini API analysis failed for multiple items in process-outfit.js:", geminiError.message);
+        throw geminiError;
+      }
+
+      return res.json({
+        message: "Outfit processing successful for multiple items.",
+        vision: {
+          dominantColors: allDominantColorsFromItems,
+          labels: allLabelsFromItems,
+          safeSearch: allSafeSearchFromItems.reduce((acc, current) => {
+            for (const key in current) {
+              if (current[key] === "LIKELY" || current[key] === "VERY_LIKELY") {
+                acc[key] = "LIKELY";
+              } else if (!acc[key]) {
+                acc[key] = current[key];
+              }
+            }
+            return acc;
+          }, {}),
+        },
+        gemini: geminiAnalysis,
+      });
     }
 
-    console.log("Image received. MIME Type:", req.file.mimetype);
-    const imageDataBuffer = req.file.buffer;
+    /* --------- SINGLE FULL OUTFIT (FormData) --------- */
+    // This block WILL use PhotoRoom.
+    if (!req.file) {
+      return res.status(400).json({ error: "No image uploaded" });
+    }
+
+    const originalImageBuffer = req.file.buffer;
     const mimeType = req.file.mimetype;
 
     // --- Step 1: Background Removal using PhotoRoom ---
-    console.log("Attempting PhotoRoom background removal...");
     let processedImageBuffer;
     try {
-      processedImageBuffer = await photoRoomService.removeBackground(imageDataBuffer, mimeType);
-      console.log("PhotoRoom background removal successful. Processed image buffer obtained.");
+      processedImageBuffer = await photoRoomService.removeBackground(originalImageBuffer, mimeType);
     } catch (photoRoomError) {
       console.error("PhotoRoom background removal failed:", photoRoomError.message);
       return res.status(500).json({ error: "Failed to process outfit (PhotoRoom).", details: photoRoomError.message });
     }
 
+    // Convert processed image buffer to base64 for Vision API
+    const base64ImageForVision = processedImageBuffer.toString("base64");
 
-    // --- Step 2: Google Cloud Vision API ---
-    console.log("Attempting Google Cloud Vision analysis...");
-    let visionResults;
-    try {
-      visionResults = await visionService.analyzeImage(processedImageBuffer);
-      console.log("Google Cloud Vision analysis successful.");
-    } catch (visionError) {
-      console.error("Google Cloud Vision analysis failed:", visionError.message);
-      return res.status(500).json({ error: "Failed to process outfit (Vision API).", details: visionError.message });
+
+    // --- Step 2: Google Cloud Vision API (using processed image) ---
+    const response = await axios.post(
+      `https://vision.googleapis.com/v1/images:annotate?key=${apiKey}`,
+      {
+        requests: [
+          {
+            image: { content: base64ImageForVision },
+            features: [
+              { type: "IMAGE_PROPERTIES" },
+              { type: "LABEL_DETECTION" },
+              { type: "SAFE_SEARCH_DETECTION" },
+            ],
+          },
+        ],
+      }
+    );
+
+    const annotations = response.data.responses[0];
+    const allDominantColors = annotations.imagePropertiesAnnotation?.dominantColors?.colors?.slice(0, 10) || [];
+
+    const filteredDominantColors = allDominantColors.filter(color => {
+      const rgb = color.color;
+      const isWhite = isWhiteOrNearWhite(rgb.red || 0, rgb.green || 0, rgb.blue || 0);
+      return !isWhite;
+    });
+
+    let finalDominantColorsRaw;
+    if (filteredDominantColors.length === 0 && allDominantColors.length > 0) {
+      finalDominantColorsRaw = allDominantColors.slice(0, 4);
+    } else {
+      // RE-INTRODUCED: Slice to limit to top 4 colors after filtering
+      finalDominantColorsRaw = filteredDominantColors.slice(0, 4);
     }
 
-    const { dominantColors, labels, safeSearch } = visionResults;
+    const dominantColorsHex = finalDominantColorsRaw.map(color => rgbToHex(color.color));
+    const labels = annotations.labelAnnotations || [];
+    const safeSearch = annotations.safeSearchAnnotation || {};
 
-    // Check for safe search violations
-    console.log("Checking safe search results:", safeSearch);
-    if (safeSearch.adult === "LIKELY" || safeSearch.adult === "VERY_LIKELY" ||
-        safeSearch.medical === "LIKELY" || safeSearch.medical === "VERY_LIKELY" ||
-        safeSearch.racy === "LIKELY" || safeSearch.racy === "VERY_LIKELY" ||
-        safeSearch.violence === "LIKELY" || safeSearch.violence === "VERY_LIKELY") {
-        console.log("Image content deemed unsafe or inappropriate.");
-        return res.status(400).json({ error: "Image content deemed unsafe or inappropriate." });
-    }
-
-    // --- Step 3: Gemini API Analysis ---
-    console.log("Attempting Gemini API analysis...");
     let geminiAnalysis;
     try {
-      geminiAnalysis = await geminiService.analyzeOutfitColors(dominantColors);
-      console.log("Gemini API analysis successful.");
+      geminiAnalysis = await geminiService.analyzeOutfitColors(dominantColorsHex);
     } catch (geminiError) {
-      console.error("Gemini API analysis failed:", geminiError.message);
-      return res.status(500).json({ error: "Failed to process outfit (Gemini API).", details: geminiError.message });
+      console.error("Gemini API analysis failed for single outfit in process-outfit.js:", geminiError.message);
+      throw geminiError;
     }
 
-    // --- Final Response ---
-    console.log("Sending final successful response.");
     res.json({
-      message: "Outfit processing (PhotoRoom, Vision, and Gemini integrated).",
-      originalImageMimeType: mimeType,
-      processedImagePreview: processedImageBuffer.toString('base64').substring(0, 100) + '...',
+      message: "Outfit processing successful.",
       vision: {
-        dominantColors: dominantColors,
+        dominantColors: dominantColorsHex,
         labels: labels.map(l => l.description),
         safeSearch: safeSearch,
       },
       gemini: geminiAnalysis,
     });
 
-  } catch (error) {
-    // This catch block is for unexpected errors not caught by specific API service try/catch
-    console.error("Unhandled error in /api/process-outfit route:", error);
-    res.status(500).json({ error: "Failed to process outfit (Unhandled Error).", details: error.message });
-  } finally {
-    console.log("--- API Call Finished ---");
+  } catch (err) {
+    console.error("API error in /api/process-outfit route:", err.response?.data || err.message);
+    res.status(500).json({ error: "Outfit processing failed.", details: err.message });
   }
 });
 
