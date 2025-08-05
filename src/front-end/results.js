@@ -55,8 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // --- Display Gemini Analysis (Directly from result object) ---
-  // The 'fetch' block for Gemini is REMOVED here.
-  // Gemini analysis is now expected to be part of the 'result' object from sessionStorage.
+
   if (geminiAnalysis) {
     // Score + Scheme + Rationale
     const scoreValueEl = document.getElementById("scoreValue");

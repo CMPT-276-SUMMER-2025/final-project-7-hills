@@ -39,26 +39,14 @@ async function removeBackground(imageDataBuffer, mimeType) {
     const contentType = response.headers['content-type'];
     if (contentType && contentType.includes('application/json')) {
         const errorData = JSON.parse(response.data.toString());
-        // --- DEBUG LOG: PhotoRoom API returned JSON error (full details) ---
-        console.error("PhotoRoom Service: PhotoRoom API returned JSON error:", JSON.stringify(errorData, null, 2));
-        // --- END DEBUG LOG ---
         throw new Error(`PhotoRoom API Error: ${errorData.detail || JSON.stringify(errorData)}`);
     }
 
     return response.data;
 
   } catch (error) {
-    console.error("PhotoRoom Service: Caught error during background removal:", error.message);
-    if (error.response) {
-      console.error("PhotoRoom Service: Error Response Status:", error.response.status);
-      console.error("PhotoRoom Service: Error Response Data (if available):", error.response.data ? error.response.data.toString() : "N/A");
-      console.error("PhotoRoom Service: Error Response Headers:", error.response.headers);
-    } else if (error.request) {
-      console.error("PhotoRoom Service: No response received from PhotoRoom API (network error?).");
-    } else {
-      console.error("PhotoRoom Service: Error setting up request:", error.message);
-    }
-    throw new Error(`PhotoRoom background removal failed: ${error.message}`);
+    console.error("Error in PhotoRoom background removal service:", error.response?.data?.toString() || error.message);
+    throw new Error(`PhotoRoom background removal failed: ${error.response?.data?.toString() || error.message}`);
   }
 }
 

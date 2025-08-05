@@ -99,7 +99,7 @@ router.post("/", upload.single("image"), async (req, res) => {
       });
     }
 
-    /* --------- SINGLE FULL OUTFIT (FormData) --------- */
+    /* --------- FULL OUTFIT (FormData) --------- */
     // This block WILL use PhotoRoom.
     if (!req.file) {
       return res.status(400).json({ error: "No image uploaded" });
