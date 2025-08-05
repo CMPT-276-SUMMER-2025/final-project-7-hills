@@ -1,7 +1,9 @@
 const express = require("express");
 const multer = require("multer");
 const axios = require("axios");
-require("dotenv").config();
+require("dotenv").config({ path: "../../.env" });
+
+const geminiService = require("../services/geminiService");
 
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() });
@@ -16,6 +18,12 @@ function rgbToHex({ red = 0, green = 0, blue = 0 }) {
   );
 }
 
+/* ---------- Helper: Check for white/near-white color ---------- */
+const isWhiteOrNearWhite = (r, g, b) => {
+  const threshold = 240;
+  return r > threshold && g > threshold && b > threshold;
+};
+
 /* ---------- POST /api/vision ---------- */
 router.post("/", upload.single("image"), async (req, res) => {
   try {
@@ -27,7 +35,9 @@ router.post("/", upload.single("image"), async (req, res) => {
         ? JSON.parse(req.body.items)
         : req.body.items;
 
-      const results = [];
+      const allDominantColorsFromItems = [];
+      const allLabelsFromItems = [];
+      const allSafeSearchFromItems = [];
 
       for (const { label, image } of items) {
         const response = await axios.post(
@@ -49,18 +59,40 @@ router.post("/", upload.single("image"), async (req, res) => {
         const annotations = response.data.responses[0];
         const colorData = annotations.imagePropertiesAnnotation?.dominantColors?.colors?.[0]?.color;
         const topLabel = annotations.labelAnnotations?.[0]?.description || "Unknown";
+        const safeSearchItem = annotations.safeSearchAnnotation || {};
 
-        results.push({
-          label,
-          color: colorData ? rgbToHex(colorData) : "#000000",
-          safeSearch: annotations.safeSearchAnnotation || {},
-        });
+        if (colorData) {
+          allDominantColorsFromItems.push(rgbToHex(colorData));
+        }
+        allLabelsFromItems.push(label || topLabel);
+        allSafeSearchFromItems.push(safeSearchItem);
+      }
+
+      let geminiAnalysis;
+      try {
+        geminiAnalysis = await geminiService.analyzeOutfitColors(allDominantColorsFromItems);
+      } catch (geminiError) {
+        console.error("Gemini API analysis failed for multiple items in vision.js:", geminiError.message);
+        throw geminiError;
       }
 
       return res.json({
-        dominantColors: results.map((r) => r.color),
-        labels: results.map((r) => r.label),
-        safeSearch: results.map((r) => r.safeSearch),
+        message: "Outfit processing successful for multiple items.",
+        vision: {
+          dominantColors: allDominantColorsFromItems,
+          labels: allLabelsFromItems,
+          safeSearch: allSafeSearchFromItems.reduce((acc, current) => {
+            for (const key in current) {
+              if (current[key] === "LIKELY" || current[key] === "VERY_LIKELY") {
+                acc[key] = "LIKELY";
+              } else if (!acc[key]) {
+                acc[key] = current[key];
+              }
+            }
+            return acc;
+          }, {}),
+        },
+        gemini: geminiAnalysis,
       });
     }
 
@@ -88,19 +120,46 @@ router.post("/", upload.single("image"), async (req, res) => {
     );
 
     const annotations = response.data.responses[0];
-    const colors = annotations.imagePropertiesAnnotation?.dominantColors?.colors || [];
-    const hexColors = colors.slice(0, 4).map(({ color }) => rgbToHex(color));
-    const topLabel = annotations.labelAnnotations?.[0]?.description || "Unknown";
+    const allDominantColors = annotations.imagePropertiesAnnotation?.dominantColors?.colors?.slice(0, 10) || [];
+
+    const filteredDominantColors = allDominantColors.filter(color => {
+      const rgb = color.color;
+      const isWhite = isWhiteOrNearWhite(rgb.red || 0, rgb.green || 0, rgb.blue || 0);
+      return !isWhite;
+    });
+
+    let finalDominantColorsRaw;
+    if (filteredDominantColors.length === 0 && allDominantColors.length > 0) {
+      finalDominantColorsRaw = allDominantColors.slice(0, 4);
+    } else {
+      finalDominantColorsRaw = filteredDominantColors;
+    }
+
+    const dominantColorsHex = finalDominantColorsRaw.map(color => rgbToHex(color.color));
+    const labels = annotations.labelAnnotations || [];
     const safeSearch = annotations.safeSearchAnnotation || {};
 
+    let geminiAnalysis;
+    try {
+      geminiAnalysis = await geminiService.analyzeOutfitColors(dominantColorsHex);
+    } catch (geminiError) {
+      console.error("Gemini API analysis failed for single outfit in vision.js:", geminiError.message);
+      throw geminiError;
+    }
+
     res.json({
-      dominantColors: hexColors,
-      label: topLabel,
-      safeSearch,
+      message: "Outfit processing successful.",
+      vision: {
+        dominantColors: dominantColorsHex,
+        labels: labels.map(l => l.description),
+        safeSearch: safeSearch,
+      },
+      gemini: geminiAnalysis,
     });
+
   } catch (err) {
-    console.error("Vision API error:", err.response?.data || err.message);
-    res.status(500).json({ error: "Vision API failed", details: err.message });
+    console.error("API error in /api/vision route:", err.response?.data || err.message);
+    res.status(500).json({ error: "Outfit processing failed.", details: err.message });
   }
 });
 
