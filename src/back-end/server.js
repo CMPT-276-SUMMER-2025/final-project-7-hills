@@ -1,21 +1,17 @@
-require("dotenv").config({ path: "../../.env" }); // Load environment variables from .env, specifying the path
+require("dotenv").config({ path: "../../.env" });
 
 const express = require("express");
 const cors = require("cors");
-const visionRoutes = require("./api/vision"); // Import your Vision API route
-const geminiRoutes = require("./api/gemini"); // Import your new Gemini API route
+const processOutfitRoutes = require("./api/process-outfit");
 
 const app = express();
 
 // Middleware
-app.use(cors());               // Allow cross-origin requests from frontend
-app.use(express.json());       // Parse JSON bodies
+app.use(cors());
+app.use(express.json());
 
-// Route for image analysis (Vision API)
-app.use("/api/vision", visionRoutes);
-
-// New route for Gemini API
-app.use("/api/gemini", geminiRoutes); // Use the new Gemini API route
+// Central route for outfit processing
+app.use("/api/process-outfit", processOutfitRoutes);
 
 // Start the server
 const PORT = process.env.PORT || 4000;

@@ -1,16 +1,14 @@
 const express = require("express");
 const router = express.Router();
 
-// Import the Gemini service we just created
-const geminiService = require("../services/geminiService"); // Path from api/ to services/
+// Import the Gemini service - path adjusted as services is now under back-end
+const geminiService = require("../services/geminiService");
 
 // Define a POST route for Gemini analysis
-// For now, we'll use dummy colors as input, as Vision API isn't integrated yet.
 router.post("/", async (req, res) => {
   try {
     // Dummy dominant colors for testing purposes
-    // In a real scenario, these would come from the Vision API analysis
-    const dominantColors = req.body.colors || ["#FF5733", "#33FF57", "#3357FF"]; // Example colors if none provided
+    const dominantColors = req.body.colors || ["#FF5733", "#33FF57", "#3357FF"];
 
     // Call the Gemini service to analyze the colors
     const geminiAnalysis = await geminiService.analyzeOutfitColors(dominantColors);

@@ -141,7 +141,7 @@ nextBtn.addEventListener("click", async () => {
     formData.append("image", blob, `${label || "item"}.png`);
 
     try {
-      const response = await fetch("http://localhost:4000/api/vision", {
+      const response = await fetch("http://localhost:4000/api/process-outfit", {
         method: "POST",
         body: formData,
       });
