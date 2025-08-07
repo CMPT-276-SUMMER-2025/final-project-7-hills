@@ -1,8 +1,9 @@
 const axios = require("axios");
 // ADDED: Load environment variables for this service file
-//require("dotenv").config({ path: "../../.env" });
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+console.log("🔐 GEMINI_API_KEY loaded?", !!GEMINI_API_KEY);
+
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro-latest:generateContent";
 
 /**
