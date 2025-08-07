@@ -1,4 +1,4 @@
-require("dotenv").config({ path: "../../.env" }); // Load environment variables from .env, specifying the path
+require("dotenv").config({ path: ".env" }); // Load environment variables from .env, specifying the path
 
 const express = require("express");
 const cors = require("cors");
