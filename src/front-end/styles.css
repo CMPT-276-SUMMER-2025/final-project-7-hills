@@ -19,7 +19,7 @@ body {
 
 /* ───────── Full‑screen Splash (index.html) ───────── */
 .splash {
-  background: url("../../assets/fitpalette-high-resolution-logo.png") center 18% /
+  background: url("/assets/fitpalette-high-resolution-logo.png") center 18% /
     contain no-repeat;
   background-color: #c9cbc9;
   position: relative;
