@@ -23,7 +23,7 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "../front-end/index.html"));
 });
 
-app.use("/assets", express.static(path.join(__dirname, "/assets")));
+app.use("/assets", express.static(path.join(__dirname, "../../assets")));
 
 
 // ✅ API route
