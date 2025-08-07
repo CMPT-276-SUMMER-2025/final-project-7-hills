@@ -1,24 +1,28 @@
-require("dotenv").config({ path: ".env" }); // Load environment variables from .env, specifying the path
+require("dotenv").config({ path: ".env" }); // Load environment variables
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
-const processOutfitRoutes = require("./api/process-outfit"); 
+const processOutfitRoutes = require("./api/process-outfit");
 
 const app = express();
 
 // Middleware
 app.use(cors());
-// Ensure payload limits are set for large image uploads
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
-// API route
-app.use("/api/process-outfit", processOutfitRoutes);
+// ✅ Serve static frontend files
+app.use(express.static(path.join(__dirname, "../front-end")));
 
+// ✅ Root route serves index.html
 app.get("/", (req, res) => {
-  res.send("✅ FitPalette API is live!");
+  res.sendFile(path.join(__dirname, "../front-end/index.html"));
 });
+
+// ✅ API route
+app.use("/api/process-outfit", processOutfitRoutes);
 
 // Start the server
 const PORT = process.env.PORT || 4000;
