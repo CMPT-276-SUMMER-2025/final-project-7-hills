@@ -1,6 +1,7 @@
 # FitPalette
 
 *AI-powered outfit color-harmony analysis*
+Please access the website through: https://final-project-7-hills.onrender.com
 
 ---
 
