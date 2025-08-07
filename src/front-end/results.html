@@ -4,15 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FitPalette – Harmony Results</title>
+
+  <!-- Global styles shared across pages 1-2-3 -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Page-specific styles -->
   <link rel="stylesheet" href="results.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
 </head>
-<body>
-  <!-- Background pattern -->
-  <div class="bg-pattern" aria-hidden="true"></div>
+
+<body class="results">
+  <!-- Faded, decorative background icons -->
+  <div class="bg-icons" aria-hidden="true">
+    <!-- dresses -->
+    <img src="/assets/back_dress.png"  class="bg-icon" style="top:6%; left:4%;  width:40px"  alt="">
+    <img src="/assets/back_dress.png"  class="bg-icon" style="top:12%; right:5%; width:40px" alt="">
+    <img src="/assets/back_dress.png"  class="bg-icon" style="bottom:8%; left:16%; width:40px" alt="">
+    <!-- hangers -->
+    <img src="/assets/back_hanger.png" class="bg-icon" style="top:25%; right:4%; width:40px" alt="">
+    <img src="/assets/back_hanger.png" class="bg-icon" style="top:48%; right:6%; width:40px" alt="">
+    <img src="/assets/back_hanger.png" class="bg-icon" style="bottom:42%; left:10%; width:40px" alt="">
+    <!-- hats -->
+    <img src="/assets/back_hat.png"    class="bg-icon" style="top:8%;  right:12%; width:40px" alt="">
+    <img src="/assets/back_hat.png"    class="bg-icon" style="top:8%;  left:18%;  width:40px" alt="">
+    <img src="/assets/back_hat.png"    class="bg-icon" style="bottom:10%; right:19%; width:40px" alt="">
+    <img src="/assets/back_hat.png"    class="bg-icon" style="bottom:30%; left:22%; width:40px" alt="">
+    <!-- hoodies -->
+    <img src="/assets/back_hoodie.png" class="bg-icon" style="top:28%; left:4%;  width:40px" alt="">
+    <img src="/assets/back_hoodie.png" class="bg-icon" style="top:20%; right:24%; width:40px" alt="">
+    <img src="/assets/back_hoodie.png" class="bg-icon" style="top:70%; left:4%;  width:40px" alt="">
+    <img src="/assets/back_hoodie.png" class="bg-icon" style="bottom:12%; right:8%;  width:40px" alt="">
+    <!-- shoes -->
+    <img src="/assets/back_shoes.png"  class="bg-icon" style="top:38%; right:12%; width:40px" alt="">
+    <img src="/assets/back_shoes.png"  class="bg-icon" style="top:18%; left:32%; width:40px" alt="">
+    <img src="/assets/back_shoes.png"  class="bg-icon" style="top:52%; right:21%; width:40px" alt="">
+    <!-- winter hats -->
+    <img src="/assets/back_winter-hat.png" class="bg-icon" style="top:4%;  right:30%; width:40px" alt="">
+    <img src="/assets/back_winter-hat.png" class="bg-icon" style="top:34%; left:20%; width:40px" alt="">
+    <img src="/assets/back_winter-hat.png" class="bg-icon" style="top:88%; left:30%; width:40px" alt="">
+    <img src="/assets/back_winter-hat.png" class="bg-icon" style="bottom:26%; left:80%; width:40px" alt="">
+  </div>
 
   <div class="results-container">
-    <!-- Back Button -->
+    <!-- Back button -->
     <button class="back-button" onclick="window.location.href='home.html'">
       <svg class="back-icon" viewBox="0 0 24 24">
         <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
@@ -20,54 +54,59 @@
       <span>Back to Upload</span>
     </button>
 
-    <!-- Header -->
+    <!-- Logo bar -->
     <header class="results-header">
-      <div class="brand-title">
-        <h1>FitPalette</h1>
-        <p class="tagline">Your Outfit Harmony</p>
-      </div>
+      <img src="/assets/fitpalette-high-resolution-logo.png"
+           alt="FitPalette logo"
+           class="results-logo" />
     </header>
 
     <!-- Main Results Grid -->
     <main class="results-grid">
-      <!-- Uploaded Items -->
+      <!-- Outfit items -->
       <section class="outfit-items card">
         <h2>Your Outfit</h2>
         <div class="items-grid" id="uploadedItems"></div>
       </section>
 
-      <!-- Color Palette -->
+      <!-- Colour palette -->
       <section class="color-palette card">
         <h2>Color Palette</h2>
         <div class="palette-display">
-          <div class="swatches" id="colorSwatches"></div>
+          <div class="swatches"       id="colorSwatches"></div>
           <div class="palette-labels" id="colorLabels"></div>
         </div>
-        <div class="meter">
-          <div class="warm-fill" id="warmFill" style="width: 0%"></div>
-        </div>
-        <p class="temperature-tip" id="temperatureTip">--</p>
       </section>
 
-      <!-- Harmony Score -->
+      <!-- Harmony score -->
       <section class="harmony-score card">
         <h2>Harmony Score</h2>
         <div class="score-dial">
-          <div class="dial-fill" id="dialFill"></div>
+          <div class="dial-fill"  id="dialFill"></div>
           <span class="score-value" id="scoreValue">--</span>
         </div>
         <div class="scheme-info">
-          <p class="scheme-name" id="schemeName">--</p>
+          <p class="scheme-name"      id="schemeName">--</p>
           <p class="scheme-rationale" id="rationale">--</p>
         </div>
       </section>
 
-      <!-- AI Suggestions -->
-      <section class="ai-suggestions card" id="suggestionsSection" style="display: none;">
+      <!-- Warm–cool balance -->
+      <section class="temperature-balance card">
+        <h2>Warm-Cool Balance</h2>
+        <div class="meter-container">
+          <div class="meter-labels"><span>Cool</span><span>Warm</span></div>
+          <div class="meter"><div class="warm-fill" id="warmFill"></div></div>
+          <p class="temperature-tip" id="temperatureTip">--</p>
+        </div>
+      </section>
+
+      <!-- AI suggestions -->
+      <section class="ai-suggestions card" id="suggestionsSection" style="display:none">
         <h2>AI Suggestions</h2>
         <div class="suggestion-content">
           <div class="accent-swatches" id="accentSwatches"></div>
-          <p class="suggestion-text" id="suggestionText"></p>
+          <p   class="suggestion-text" id="suggestionText"></p>
         </div>
       </section>
     </main>

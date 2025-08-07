@@ -1,6 +1,7 @@
-document.addEventListener("DOMContentLoaded", async () => {
+/* ---------- FitPalette results.js (functional + visual polish) ---------- */
+document.addEventListener("DOMContentLoaded", () => {
   const resultString = sessionStorage.getItem("fitpaletteResults");
-  const result = JSON.parse(resultString);
+  const result       = JSON.parse(resultString || "null");
 
   if (!result || !result.vision || !result.gemini) {
     console.error("No complete analysis data found in sessionStorage:", result);
@@ -8,101 +9,112 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  // Extract data from the new, nested structure
+  /* ─────────────────────────────────────────────────────────────
+     1.  DATA EXTRACTION
+  ───────────────────────────────────────────────────────────── */
   const dominantColors = result.vision.dominantColors || [];
-  const labels = result.vision.labels || [];
-  const geminiAnalysis = result.gemini;
+  const labels         = result.vision.labels         || [];
+  const gem            = result.gemini;
+  const itemByItem     = labels.length === dominantColors.length;
 
-  const isItemByItem = Array.isArray(labels) && labels.length === dominantColors.length;
+  /* ─────────────────────────────────────────────────────────────
+     2.  OUTFIT ITEMS
+  ───────────────────────────────────────────────────────────── */
+  const itemsGrid = document.getElementById("uploadedItems");
+  itemsGrid.innerHTML = "";
 
-  // Show uploaded items (dominant colors)
-  const uploadedItemsEl = document.getElementById("uploadedItems");
-  if (uploadedItemsEl) {
-    uploadedItemsEl.innerHTML = '';
-    dominantColors.forEach((hex, index) => {
-      const itemEl = document.createElement("div");
-      itemEl.className = "item";
-      itemEl.style.background = hex;
+  dominantColors.forEach((hex, i) => {
+    const div = document.createElement("div");
+    div.className            = "item";
+    div.style.background     = hex;            // colour placeholder
+    div.style.backgroundSize = "50% auto";     // match smaller icon style
+    div.setAttribute(
+      "data-label",
+      itemByItem && labels[i] ? labels[i] : `Color ${i + 1}`
+    );
+    itemsGrid.appendChild(div);
+  });
 
-      const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
-      itemEl.setAttribute("data-label", labelText);
-      uploadedItemsEl.appendChild(itemEl);
-    });
-  }
-
-  // Show color swatches + labels
+  /* ─────────────────────────────────────────────────────────────
+     3.  PALETTE  + COPY-BUTTONS
+  ───────────────────────────────────────────────────────────── */
   const swatchesEl = document.getElementById("colorSwatches");
-  const labelsEl = document.getElementById("colorLabels");
+  const labelsEl   = document.getElementById("colorLabels");
+  swatchesEl.innerHTML = labelsEl.innerHTML = "";
 
-  if (swatchesEl && labelsEl) {
-    swatchesEl.innerHTML = '';
-    labelsEl.innerHTML = '';
+  dominantColors.forEach((hex, i) => {
+    /* round swatch */
+    const sw = document.createElement("div");
+    sw.className = "swatch";
+    sw.style.backgroundColor = hex;
+    swatchesEl.appendChild(sw);
 
-    dominantColors.forEach((hex, index) => {
-      const swatch = document.createElement("div");
-      swatch.className = "swatch";
-      swatch.style.backgroundColor = hex;
-      swatchesEl.appendChild(swatch);
+    /* hex + copy button row */
+    const row = document.createElement("div");
+    row.className = "hex-row";
+    row.innerHTML = `
+      <span style="color:${hex}">⬤</span>
+      <span class="hex-code">${hex}</span>
+      <button class="copy-btn" data-hex="${hex}" aria-label="Copy ${hex}">
+        <img src="/assets/copy.png" alt="Copy" />
+      </button>
+    `;
+    labelsEl.appendChild(row);
+  });
 
-      const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
-      const label = document.createElement("div");
-      label.innerHTML = `<span style="color:${hex}">⬤</span> ${hex} <small>${labelText}</small>`;
-      labelsEl.appendChild(label);
+  /* clipboard interaction */
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const hex = btn.dataset.hex;
+      navigator.clipboard.writeText(hex).then(() => {
+        // quick visual confirmation
+        btn.textContent = "✓";
+        setTimeout(() => {
+          btn.innerHTML = '<img src="/assets/copy.png" alt="Copy" />';
+        }, 1200);
+      });
     });
-  }
+  });
 
-  // Display Gemini Analysis
-  if (geminiAnalysis) {
-    const scoreValueEl = document.getElementById("scoreValue");
-    const dialFillEl = document.getElementById("dialFill");
-    const schemeNameEl = document.getElementById("schemeName");
-    const rationaleEl = document.getElementById("rationale");
+  /* ─────────────────────────────────────────────────────────────
+     4.  HARMONY SCORE  +  DIAL
+  ───────────────────────────────────────────────────────────── */
+  document.getElementById("scoreValue").textContent = gem.harmonyScore;
+  const dialFill = document.getElementById("dialFill");
+  dialFill.style.setProperty("--score", gem.harmonyScore); // feeds CSS conic-gradient
 
-    if (scoreValueEl) scoreValueEl.textContent = geminiAnalysis.harmonyScore;
-    if (dialFillEl) dialFillEl.style.setProperty("--score", geminiAnalysis.harmonyScore);
-    if (schemeNameEl) schemeNameEl.textContent = geminiAnalysis.classicalScheme + " Scheme";
-    if (rationaleEl) rationaleEl.textContent = geminiAnalysis.rationale;
+  document.getElementById("schemeName").textContent = `${gem.classicalScheme} Scheme`;
+  document.getElementById("rationale").textContent  = gem.rationale;
 
-    // Warm/Cool Balance
-    const warmFillEl = document.getElementById("warmFill");
-    const temperatureTipEl = document.getElementById("temperatureTip");
+  /* ─────────────────────────────────────────────────────────────
+     5.  WARM–COOL  METER
+  ───────────────────────────────────────────────────────────── */
+  document.getElementById("warmFill").style.width = `${100 - gem.warmCoolBalance}%`;
+  document.getElementById("temperatureTip").textContent =
+    `${gem.warmCoolBalance}% warm – ${
+      gem.warmCoolBalance > 60
+        ? "Add a cool accent for balance"
+        : "Well-balanced temperature"
+    }`;
 
-    if (warmFillEl) warmFillEl.style.width = `${geminiAnalysis.warmCoolBalance}%`;
-    if (temperatureTipEl) {
-      temperatureTipEl.textContent = `${geminiAnalysis.warmCoolBalance}% warm – ${
-        geminiAnalysis.warmCoolBalance > 60
-          ? "Add a cool accent for balance"
-          : "Well-balanced temperature"
-      }`;
-    }
+  /* ─────────────────────────────────────────────────────────────
+     6.  AI SUGGESTIONS  (shown only if accent colours exist)
+  ───────────────────────────────────────────────────────────── */
+  if (gem.accentColors?.length) {
+    document.getElementById("suggestionsSection").style.display = "block";
 
-    // AI Suggestions
-    const suggestionsEl = document.getElementById("suggestionsSection");
-    const accentSwatchesEl = document.getElementById("accentSwatches");
-    const suggestionTextEl = document.getElementById("suggestionText");
+    /* colour swatches */
+    document.getElementById("accentSwatches").innerHTML =
+      gem.accentColors
+        .map(
+          (c) =>
+            `<div class="swatch" style="background-color:${c}" title="${c}"></div>`
+        )
+        .join("");
 
-    if (suggestionsEl) suggestionsEl.style.display = "block";
-
-    if (geminiAnalysis.accentColors?.length > 0 && geminiAnalysis.accentTip) {
-      if (accentSwatchesEl) {
-        accentSwatchesEl.innerHTML = geminiAnalysis.accentColors
-          .map(color => `<div class="swatch" style="background-color:${color}" title="${color}"></div>`)
-          .join("");
-      }
-      if (suggestionTextEl) suggestionTextEl.textContent = geminiAnalysis.accentTip;
-    } else {
-      // Fallback suggestions
-      if (accentSwatchesEl) {
-        accentSwatchesEl.innerHTML = `
-          <div class="swatch" style="background-color:#FFD700" title="Gold belt"></div>
-          <div class="swatch" style="background-color:#9370DB" title="Lavender scarf"></div>
-        `;
-      }
-      if (suggestionTextEl) {
-        suggestionTextEl.textContent = "Try adding a gold belt or lavender scarf for contrast!";
-      }
-    }
-  } else {
-    console.warn("Gemini analysis data not found in result object.");
+    /* descriptive sentence */
+    document.getElementById("suggestionText").textContent =
+      gem.accentTip ||
+      "Try adding one of the accent colours above for contrast!";
   }
 });
