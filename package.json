@@ -25,5 +25,12 @@
     "htmlhint": "^1.6.3",
     "stylelint": "^16.22.0",
     "stylelint-config-standard": "^38.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
   }
 }

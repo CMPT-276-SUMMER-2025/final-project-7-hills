@@ -26,7 +26,6 @@ function wireZone(dz) {
   const uploadBtn = dz.querySelector(".upload-btn");
   const removeBtn = dz.querySelector(".dz-remove");
 
-  /* only one listener per element */
   uploadBtn.addEventListener("click", () => input.click());
   input.addEventListener("change", () => {
     if (input.files.length) loadFile(dz, input.files[0]);
@@ -51,7 +50,7 @@ dropzones.addEventListener("drop", (e) => {
   const dz = e.target.closest(".dropzone");
   if (dz && e.dataTransfer.files.length) {
     loadFile(dz, e.dataTransfer.files[0]);
-    dz.querySelector(".file-input").value = ""; // keep input clear
+    dz.querySelector(".file-input").value = "";
   }
 });
 
@@ -89,7 +88,7 @@ function clearZone(dz) {
   dz.classList.remove("has-image");
   dz.querySelector(".dz-remove").style.display = "none";
   dz.querySelector(".progress").style.width = "0%";
-  dz.querySelector(".file-input").value = ""; // reset input
+  dz.querySelector(".file-input").value = "";
   validate();
 }
 
@@ -121,20 +120,77 @@ function updateLayout() {
 updateLayout();
 
 /* ---------- Next button ---------- */
-/*nextBtn.addEventListener("click", () => {
-  if (!nextBtn.disabled) location.href = "page3.html";
-});*/
-// Inside home.js (modify the Next button event listener)
-nextBtn.addEventListener("click", () => {
-  if (!nextBtn.disabled) {
-    // Save uploaded images to localStorage
-    const uploadedImages = [];
-    document.querySelectorAll(".dropzone.has-image").forEach((dz) => {
-      const label = dz.dataset.label; // e.g., "Headwear"
-      const image = dz.style.backgroundImage.slice(4, -1).replace(/"/g, ""); // Extract base64 URL
-      uploadedImages.push({ label, image });
-    });
-    localStorage.setItem("uploadedOutfit", JSON.stringify(uploadedImages));
-    location.href = "results.html";
+nextBtn.addEventListener("click", async () => {
+  if (nextBtn.disabled) return;
+
+  if (currentMode === "single") {
+    const dz = document.querySelector(".dropzone.single.has-image");
+    if (!dz) return;
+
+    const label = dz.dataset.label || "Outfit";
+    const base64Image = dz.style.backgroundImage.slice(5, -2); // strip url("...")
+
+    const byteString = atob(base64Image.split(",")[1]);
+    const mimeString = base64Image.split(",")[0].split(":")[1].split(";")[0];
+    const ab = new ArrayBuffer(byteString.length);
+    const ia = new Uint8Array(ab);
+    for (let i = 0; i < byteString.length; i++) {
+      ia[i] = byteString.charCodeAt(i);
+    }
+    const blob = new Blob([ab], { type: mimeString });
+
+    const formData = new FormData();
+    formData.append("image", blob, `${label}.png`);
+
+    try {
+      const response = await fetch("http://localhost:4000/api/process-outfit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+      sessionStorage.setItem("fitpaletteResults", JSON.stringify(result));
+      sessionStorage.setItem("fitpaletteImage", base64Image); // optional
+      window.location.href = "results.html";
+    } catch (err) {
+      console.error("API upload failed:", err);
+      alert("Image analysis failed. Please try again.");
+    }
+
+  } else {
+    // MULTIPLE MODE
+    const dropzonesArr = [...document.querySelectorAll(".dropzone:not(.single)")];
+    const items = [];
+
+    for (const dz of dropzonesArr) {
+      if (!dz.classList.contains("has-image")) continue;
+
+      const label = dz.dataset.label;
+      const base64Image = dz.style.backgroundImage.slice(5, -2); // strip url("...")
+
+      if (base64Image.startsWith("data:")) {
+        items.push({
+          label,
+          image: base64Image.split(",")[1], // raw base64 only
+        });
+      }
+    }
+
+    if (items.length === 0) return alert("Please upload at least one item.");
+
+    try {
+      const response = await fetch("http://localhost:4000/api/process-outfit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items }),
+      });
+
+      const result = await response.json();
+      sessionStorage.setItem("fitpaletteResults", JSON.stringify(result));
+      window.location.href = "results.html";
+    } catch (err) {
+      console.error("API upload failed:", err);
+      alert("Image analysis failed. Please try again.");
+    }
   }
 });

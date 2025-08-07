@@ -1,109 +1,108 @@
-// ==================== FitPalette – results.js ====================
-// Mock data (swap with real data once your backend/localStorage is wired)
-const mockData = {
-  items: [
-    { label: "Headwear", color: "#B22222", image: "../../assets/cap.png" },
-    { label: "Tops", color: "#1E90FF", image: "../../assets/tshirt.png" },
-    { label: "Bottoms", color: "#2E8B57", image: "../../assets/pants.png" },
-    { label: "Footwear", color: "#F4A460", image: "../../assets/shoe.png" },
-  ],
-  analysis: {
-    score: 75,
-    scheme: "Triadic",
-    rationale: "Colors are evenly spaced but could use more contrast.",
-    warmPercentage: 72,
-    suggestions: [
-      { color: "#FFD700", name: "Gold belt" },
-      { color: "#9370DB", name: "Lavender scarf" },
-    ],
-  },
-};
+document.addEventListener("DOMContentLoaded", async () => {
+  const resultString = sessionStorage.getItem("fitpaletteResults");
+  const result = JSON.parse(resultString);
 
-document.addEventListener("DOMContentLoaded", () => {
-  /* ─── 1. Display outfit items ─────────────────────────────── */
+  if (!result || !result.vision || !result.gemini) {
+    console.error("No complete analysis data found in sessionStorage:", result);
+    alert("No complete analysis data found. Please try uploading an image again.");
+    return;
+  }
+
+  // Extract data from the new, nested structure
+  const dominantColors = result.vision.dominantColors || [];
+  const labels = result.vision.labels || [];
+  const geminiAnalysis = result.gemini;
+
+  const isItemByItem = Array.isArray(labels) && labels.length === dominantColors.length;
+
+  // Show uploaded items (dominant colors)
   const uploadedItemsEl = document.getElementById("uploadedItems");
-  mockData.items.forEach((item) => {
-    const div = document.createElement("div");
-    div.className = "item";
-    div.style.backgroundImage = `url(${item.image})`;
-    div.setAttribute("data-label", item.label);
-    uploadedItemsEl.appendChild(div);
-  });
+  if (uploadedItemsEl) {
+    uploadedItemsEl.innerHTML = '';
+    dominantColors.forEach((hex, index) => {
+      const itemEl = document.createElement("div");
+      itemEl.className = "item";
+      itemEl.style.background = hex;
 
-  /* ─── 2. Colour palette with copy buttons ─────────────────── */
+      const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
+      itemEl.setAttribute("data-label", labelText);
+      uploadedItemsEl.appendChild(itemEl);
+    });
+  }
+
+  // Show color swatches + labels
   const swatchesEl = document.getElementById("colorSwatches");
   const labelsEl = document.getElementById("colorLabels");
 
-  mockData.items.forEach((item) => {
-    /* round swatch */
-    const swatch = document.createElement("div");
-    swatch.className = "swatch";
-    swatch.style.backgroundColor = item.color;
-    swatchesEl.appendChild(swatch);
+  if (swatchesEl && labelsEl) {
+    swatchesEl.innerHTML = '';
+    labelsEl.innerHTML = '';
 
-    /* hex row */
-    const row = document.createElement("div");
-    row.className = "hex-row";
-    row.innerHTML = `
-      <span style="color:${item.color}">⬤</span>
-      <span class="hex-code">${item.color}</span>
-      <button class="copy-btn" data-hex="${item.color}" aria-label="Copy ${item.color}">
-      <img src="../../assets/copy.png" alt="Copy" />
-      </button>`;
-    labelsEl.appendChild(row);
-  });
+    dominantColors.forEach((hex, index) => {
+      const swatch = document.createElement("div");
+      swatch.className = "swatch";
+      swatch.style.backgroundColor = hex;
+      swatchesEl.appendChild(swatch);
 
-  /* copy-to-clipboard behaviour */
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const hex = btn.dataset.hex;
-      navigator.clipboard.writeText(hex).then(() => {
-        btn.textContent = "✓";
-        setTimeout(() => (btn.textContent = "📋"), 1200);
-      });
+      const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
+      const label = document.createElement("div");
+      label.innerHTML = `<span style="color:${hex}">⬤</span> ${hex} <small>${labelText}</small>`;
+      labelsEl.appendChild(label);
     });
-  });
+  }
 
-  /* ─── 3. Harmony score dial ───────────────────────────────── */
-  const score = mockData.analysis.score;
-  document.getElementById("scoreValue").textContent = score;
+  // Display Gemini Analysis
+  if (geminiAnalysis) {
+    const scoreValueEl = document.getElementById("scoreValue");
+    const dialFillEl = document.getElementById("dialFill");
+    const schemeNameEl = document.getElementById("schemeName");
+    const rationaleEl = document.getElementById("rationale");
 
-  // fill dial with conic gradient
-  document.getElementById(
-    "dialFill"
-  ).style.background = `conic-gradient(var(--brand-green) 0% ${score}%, #EEE ${score}% 100%)`;
+    if (scoreValueEl) scoreValueEl.textContent = geminiAnalysis.harmonyScore;
+    if (dialFillEl) dialFillEl.style.setProperty("--score", geminiAnalysis.harmonyScore);
+    if (schemeNameEl) schemeNameEl.textContent = geminiAnalysis.classicalScheme + " Scheme";
+    if (rationaleEl) rationaleEl.textContent = geminiAnalysis.rationale;
 
-  document.getElementById("schemeName").textContent = mockData.analysis.scheme;
-  document.getElementById("rationale").textContent =
-    mockData.analysis.rationale;
+    // Warm/Cool Balance
+    const warmFillEl = document.getElementById("warmFill");
+    const temperatureTipEl = document.getElementById("temperatureTip");
 
-  /* ─── 4. Warm–cool meter ─────────────────────────────────── */
-  const warmPct = mockData.analysis.warmPercentage;
-  document.getElementById("warmFill").style.width = `${100 - warmPct}%`;
-  document.getElementById("temperatureTip").textContent = `${warmPct}% warm – ${
-    warmPct > 60 ? "Add a cool accent for balance" : "Well-balanced temperature"
-  }`;
+    if (warmFillEl) warmFillEl.style.width = `${geminiAnalysis.warmCoolBalance}%`;
+    if (temperatureTipEl) {
+      temperatureTipEl.textContent = `${geminiAnalysis.warmCoolBalance}% warm – ${
+        geminiAnalysis.warmCoolBalance > 60
+          ? "Add a cool accent for balance"
+          : "Well-balanced temperature"
+      }`;
+    }
 
-  /* ─── 5. AI suggestions (if score < 80) ───────────────────── */
-  if (score < 80) {
-    document.getElementById("suggestionsSection").style.display = "block";
+    // AI Suggestions
+    const suggestionsEl = document.getElementById("suggestionsSection");
+    const accentSwatchesEl = document.getElementById("accentSwatches");
+    const suggestionTextEl = document.getElementById("suggestionText");
 
-    // little colour swatches
-    document.getElementById("accentSwatches").innerHTML =
-      mockData.analysis.suggestions
-        .map(
-          (s) =>
-            `<div class="swatch" style="background-color:${s.color}" title="${s.name}"></div>`
-        )
-        .join("");
+    if (suggestionsEl) suggestionsEl.style.display = "block";
 
-    // descriptive sentence
-    const names = mockData.analysis.suggestions.map((s) => s.name).join(" or ");
-    document.getElementById(
-      "suggestionText"
-    ).textContent = `Try adding a ${names}.`;
+    if (geminiAnalysis.accentColors?.length > 0 && geminiAnalysis.accentTip) {
+      if (accentSwatchesEl) {
+        accentSwatchesEl.innerHTML = geminiAnalysis.accentColors
+          .map(color => `<div class="swatch" style="background-color:${color}" title="${color}"></div>`)
+          .join("");
+      }
+      if (suggestionTextEl) suggestionTextEl.textContent = geminiAnalysis.accentTip;
+    } else {
+      // Fallback suggestions
+      if (accentSwatchesEl) {
+        accentSwatchesEl.innerHTML = `
+          <div class="swatch" style="background-color:#FFD700" title="Gold belt"></div>
+          <div class="swatch" style="background-color:#9370DB" title="Lavender scarf"></div>
+        `;
+      }
+      if (suggestionTextEl) {
+        suggestionTextEl.textContent = "Try adding a gold belt or lavender scarf for contrast!";
+      }
+    }
+  } else {
+    console.warn("Gemini analysis data not found in result object.");
   }
 });
-
-/* expose score as a CSS variable if you want to use it elsewhere */
-document.documentElement.style.setProperty("--score", mockData.analysis.score);
