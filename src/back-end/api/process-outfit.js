@@ -1,7 +1,7 @@
 const express = require("express");
 const multer = require("multer");
 const axios = require("axios");
-require("dotenv").config({ path: "../../.env" });
+//require("dotenv").config({ path: "../../.env" });
 
 // Import necessary services
 const geminiService = require("../services/geminiService");
