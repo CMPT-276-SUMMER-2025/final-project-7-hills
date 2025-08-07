@@ -29,8 +29,8 @@ const isWhiteOrNearWhite = (r, g, b) => {
 /* ---------- POST /api/process-outfit ---------- */
 router.post("/", upload.single("image"), async (req, res) => {
   try {
-    console.log("🔐 VISION_API_KEY loaded?", !!process.env.VISION_API_KEY);
     const apiKey = process.env.VISION_API_KEY;
+    console.log("🔐 VISION_API_KEY loaded?", !!process.env.VISION_API_KEY);
 
     /* --------- MULTIPLE ITEMS (JSON) --------- */
     // This block will NOT use PhotoRoom, as per your requirement.
