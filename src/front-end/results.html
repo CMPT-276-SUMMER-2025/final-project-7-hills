@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FitPalette – Harmony Results</title>
-  <link rel="stylesheet" href="results.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="results.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
 </head>
 <body>
+  <!-- Background pattern -->
   <div class="bg-pattern" aria-hidden="true"></div>
 
   <div class="results-container">
@@ -42,6 +43,10 @@
           <div class="swatches" id="colorSwatches"></div>
           <div class="palette-labels" id="colorLabels"></div>
         </div>
+        <div class="meter">
+          <div class="warm-fill" id="warmFill" style="width: 0%"></div>
+        </div>
+        <p class="temperature-tip" id="temperatureTip">--</p>
       </section>
 
       <!-- Harmony Score -->
@@ -57,22 +62,7 @@
         </div>
       </section>
 
-      <!-- Temperature Balance -->
-      <section class="temperature-balance card">
-        <h2>Warm-Cool Balance</h2>
-        <div class="meter-container">
-          <div class="meter-labels">
-            <span>Cool</span>
-            <span>Warm</span>
-          </div>
-          <div class="meter">
-            <div class="warm-fill" id="warmFill" style="width: 0%"></div>
-          </div>
-          <p class="temperature-tip" id="temperatureTip">--</p>
-        </div>
-      </section>
-
-      <!-- ✅ AI Suggestions (Dynamic from Gemini) -->
+      <!-- AI Suggestions -->
       <section class="ai-suggestions card" id="suggestionsSection" style="display: none;">
         <h2>AI Suggestions</h2>
         <div class="suggestion-content">

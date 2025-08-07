@@ -11,21 +11,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Extract data from the new, nested structure
   const dominantColors = result.vision.dominantColors || [];
   const labels = result.vision.labels || [];
-  const geminiAnalysis = result.gemini; // Access geminiAnalysis directly from the result object
+  const geminiAnalysis = result.gemini;
 
-  // This logic is for the "Multiple Items" feature.
   const isItemByItem = Array.isArray(labels) && labels.length === dominantColors.length;
 
   // Show uploaded items (dominant colors)
   const uploadedItemsEl = document.getElementById("uploadedItems");
   if (uploadedItemsEl) {
-    uploadedItemsEl.innerHTML = ''; // Clear existing content
+    uploadedItemsEl.innerHTML = '';
     dominantColors.forEach((hex, index) => {
       const itemEl = document.createElement("div");
       itemEl.className = "item";
       itemEl.style.background = hex;
 
-      // Use the actual label from vision.labels if available for item-by-item, else default
       const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
       itemEl.setAttribute("data-label", labelText);
       uploadedItemsEl.appendChild(itemEl);
@@ -37,8 +35,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const labelsEl = document.getElementById("colorLabels");
 
   if (swatchesEl && labelsEl) {
-    swatchesEl.innerHTML = ''; // Clear existing content
-    labelsEl.innerHTML = ''; // Clear existing content
+    swatchesEl.innerHTML = '';
+    labelsEl.innerHTML = '';
 
     dominantColors.forEach((hex, index) => {
       const swatch = document.createElement("div");
@@ -46,7 +44,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       swatch.style.backgroundColor = hex;
       swatchesEl.appendChild(swatch);
 
-      // Use the actual label from vision.labels if available for item-by-item, else default
       const labelText = isItemByItem && labels[index] ? labels[index] : `Color ${index + 1}`;
       const label = document.createElement("div");
       label.innerHTML = `<span style="color:${hex}">⬤</span> ${hex} <small>${labelText}</small>`;
@@ -54,10 +51,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // --- Display Gemini Analysis (Directly from result object) ---
-
+  // Display Gemini Analysis
   if (geminiAnalysis) {
-    // Score + Scheme + Rationale
     const scoreValueEl = document.getElementById("scoreValue");
     const dialFillEl = document.getElementById("dialFill");
     const schemeNameEl = document.getElementById("schemeName");
@@ -73,22 +68,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     const temperatureTipEl = document.getElementById("temperatureTip");
 
     if (warmFillEl) warmFillEl.style.width = `${geminiAnalysis.warmCoolBalance}%`;
-    if (temperatureTipEl) temperatureTipEl.textContent =
-      `${geminiAnalysis.warmCoolBalance}% warm – ${
+    if (temperatureTipEl) {
+      temperatureTipEl.textContent = `${geminiAnalysis.warmCoolBalance}% warm – ${
         geminiAnalysis.warmCoolBalance > 60
           ? "Add a cool accent for balance"
           : "Well-balanced temperature"
       }`;
+    }
 
-    // Handle Suggestions (REAL or FALLBACK)
+    // AI Suggestions
     const suggestionsEl = document.getElementById("suggestionsSection");
     const accentSwatchesEl = document.getElementById("accentSwatches");
     const suggestionTextEl = document.getElementById("suggestionText");
 
     if (suggestionsEl) suggestionsEl.style.display = "block";
 
-    if (geminiAnalysis.accentColors && geminiAnalysis.accentColors.length > 0 && geminiAnalysis.accentTip) {
-      // Real Gemini Suggestions
+    if (geminiAnalysis.accentColors?.length > 0 && geminiAnalysis.accentTip) {
       if (accentSwatchesEl) {
         accentSwatchesEl.innerHTML = geminiAnalysis.accentColors
           .map(color => `<div class="swatch" style="background-color:${color}" title="${color}"></div>`)
@@ -96,18 +91,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (suggestionTextEl) suggestionTextEl.textContent = geminiAnalysis.accentTip;
     } else {
-      // Fallback (only if no real suggestions from Gemini)
+      // Fallback suggestions
       if (accentSwatchesEl) {
         accentSwatchesEl.innerHTML = `
           <div class="swatch" style="background-color:#FFD700" title="Gold belt"></div>
           <div class="swatch" style="background-color:#9370DB" title="Lavender scarf"></div>
         `;
       }
-      if (suggestionTextEl) suggestionTextEl.textContent =
-        "Try adding a gold belt or lavender scarf for contrast!";
+      if (suggestionTextEl) {
+        suggestionTextEl.textContent = "Try adding a gold belt or lavender scarf for contrast!";
+      }
     }
   } else {
     console.warn("Gemini analysis data not found in result object.");
   }
 });
-

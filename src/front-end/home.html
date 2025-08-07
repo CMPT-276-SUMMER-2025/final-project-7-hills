@@ -10,10 +10,25 @@
   </head>
 
   <body class="home">
-    <!-- (optional) decorative <div class="bg-icons"> … </div> -->
-    <!-- OPTIONAL: decorative background icons -->
+    <!-- (dark overlay for scroll-back effect) -->
+    <div class="fade-overlay" aria-hidden="true"></div>
+
+    <!-- ◀︎ Back-to-Welcome button -->
+    <button
+      class="back-button"
+      onclick="window.location.href='index.html'"
+      aria-label="Back to Welcome page"
+    >
+      <svg class="back-icon" viewBox="0 0 24 24">
+        <path
+          d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+        />
+      </svg>
+      <span>Back&nbsp;to&nbsp;Welcome</span>
+    </button>
+
+    <!-- OPTIONAL decorative background icons -->
     <div class="bg-icons">
-      <!-- Adjust individual top/left/right/bottom values to reposition -->
       <!-- Dress (3) -->
       <img
         src="../../assets/back_dress.png"
@@ -54,7 +69,7 @@
         alt=""
       />
 
-      <!-- Hat (3) -->
+      <!-- Hat (4) -->
       <img
         src="../../assets/back_hat.png"
         class="bg-icon"
@@ -80,7 +95,7 @@
         alt=""
       />
 
-      <!-- Hoodie (3) -->
+      <!-- Hoodie (4) -->
       <img
         src="../../assets/back_hoodie.png"
         class="bg-icon"
@@ -126,7 +141,7 @@
         alt=""
       />
 
-      <!-- Winter‑hat (3) -->
+      <!-- Winter-hat (4) -->
       <img
         src="../../assets/back_winter-hat.png"
         class="bg-icon"
@@ -153,8 +168,6 @@
       />
     </div>
 
-    <div class="fade-overlay" aria-hidden="true"></div>
-
     <header class="home-header">
       <img
         src="../../assets/FitPalette_logo.png"
@@ -163,9 +176,10 @@
       />
     </header>
 
+    <!-- ——— upload panel ——— -->
     <main class="upload-panel">
       <h2 class="panel-heading">
-        Upload photos below to see your&nbsp;Harmony&nbsp;Score
+        Upload or drag photos below to see your&nbsp;Harmony&nbsp;Score
         <span
           class="help-icon"
           tabindex="0"
@@ -174,6 +188,7 @@
         >
       </h2>
 
+      <!-- multiple vs single outfit toggle -->
       <div class="mode-toggle">
         <button class="mode-btn active" data-mode="multiple">
           Separate Items
@@ -181,8 +196,8 @@
         <button class="mode-btn" data-mode="single">Full&nbsp;Outfit</button>
       </div>
 
+      <!-- the drag-and-drop grid -->
       <div id="dropzones" class="dropzone-grid multiple-mode">
-        <!-- Re-usable drop-zone template (4 items + single-outfit) -->
         <!-- Headwear -->
         <div class="dropzone" data-label="Headwear">
           <button class="dz-remove" aria-label="Remove image">×</button>
@@ -283,7 +298,7 @@
           </div>
         </div>
 
-        <!-- Entire Outfit (shows only in single-mode) -->
+        <!-- Entire Outfit (single-mode only) -->
         <div class="dropzone single" data-label="Outfit">
           <button class="dz-remove" aria-label="Remove image">×</button>
           <input type="file" class="file-input" accept="image/*" hidden />
@@ -309,6 +324,7 @@
         </div>
       </div>
 
+      <!-- reset / next -->
       <div class="panel-actions">
         <button id="resetBtn" class="reset-btn" type="button">Reset All</button>
         <button id="nextBtn" class="next-btn" disabled>Next</button>
@@ -317,7 +333,7 @@
 
     <script src="home.js"></script>
 
-    <!-- scroll-up snippet (unchanged) -->
+    <!-- scroll-up snippet -->
     <script>
       const overlay = document.querySelector(".fade-overlay");
       function gotoSplash() {

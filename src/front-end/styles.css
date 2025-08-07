@@ -189,3 +189,117 @@ body {
 .splash .bg-icon {
   filter: blur(0.6px);
 }
+
+/* === WELCOME-PAGE UPDATES ==================================== */
+.splash {
+  /* remove oversized background logo and keep grey backdrop */
+  background-image: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* centred logo + explanatory tagline */
+.logo-wrapper {
+  margin-top: 2vh;
+  z-index: 4; /* sits above bg-icons + below overlay */
+}
+.logo-main {
+  width: clamp(520px, 28vw, 620px); /* smaller than before */
+  height: auto;
+}
+.logo-tagline {
+  margin-top: 0.05rem;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--brand-green);
+}
+
+/* swipe-up helper text */
+.chevron-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1vh + 64px); /* just above chevrons */
+  transform: translateX(-50%);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--brand-green);
+  z-index: 6;
+}
+
+/* smaller chevrons */
+.chevron {
+  width: 32px;
+  height: 32px;
+  margin-top: -16px; /* keep tight overlap */
+}
+
+/* GitHub button (mirrors style of info-button) */
+.github-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-green);
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.github-btn:hover {
+  background: #ffffffee;
+}
+.github-icon {
+  width: 56px;
+  height: 56px;
+  width: 28px; /* adjust to taste */
+  height: 28px;
+  filter: invert(26%) sepia(11%) saturate(1779%) hue-rotate(135deg)
+    brightness(96%) contrast(94%);
+}
+
+.logo-tagline,
+.chevron-hint {
+  color: var(--brand-green); /* same green as other pages */
+}
+
+:root {
+  --brand-green: #275559; /* ← your exact hex */
+}
+
+/* --- GLOBAL FONT OVERRIDE ---------------------------------- */
+/* 1) Load “Bree Serif” from Google Fonts, 2) apply to all text */
+@import url("https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap");
+html,
+body,
+button,
+input,
+textarea,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+label,
+a,
+small {
+  font-family: "Bree Serif", serif !important;
+}
+
+/* extra spacing between the three tagline lines */
+.logo-tagline {
+  line-height: 1.6; /* <- bump this up or down to taste */
+}

@@ -15,6 +15,22 @@
     <!-- dark overlay that we fade to grey when navigating -->
     <div class="fade-overlay" aria-hidden="true"></div>
 
+    <!-- GitHub link (top-right) -->
+    <a
+      class="github-btn"
+      href="https://github.com/CMPT-276-SUMMER-2025/final-project-7-hills"
+      target="_blank"
+      rel="noopener"
+      aria-label="View source on GitHub"
+    >
+      <!-- replace path if your asset lives elsewhere -->
+      <img
+        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+        class="github-icon"
+        alt="GitHub logo"
+      />
+    </a>
+
     <!-- info button + modal -->
     <button class="info-btn" aria-label="About FitPalette">
       <span class="info-icon">i</span>
@@ -36,7 +52,22 @@
       </div>
     </div>
 
-    <!-- wobbling chevrons (visual hint only) -->
+    <!-- logo + tagline -->
+    <div class="logo-wrapper">
+      <img
+        src="../../assets/fitpalette-high-resolution-logo.png"
+        class="logo-main"
+        alt="FitPalette logo"
+      />
+      <p class="logo-tagline welcome-weight">
+        Style smarter, dress by colour harmony 🎨<br />
+        Let FitPalette fine-tune every outfit for you 👔<br />
+        Step out confident, every single day ✨
+      </p>
+    </div>
+
+    <!-- swipe-up cue -->
+    <p class="chevron-hint">Swipe&nbsp;up</p>
     <div class="chevron-stack" aria-hidden="true">
       <svg class="chevron" viewBox="0 0 24 24">
         <polyline points="6 9 12 15 18 9" />
@@ -49,7 +80,7 @@
       </svg>
     </div>
 
-    <!-- splash‑page JS -->
+    <!-- splash-page JS -->
     <script src="script.js"></script>
   </body>
 </html>
