@@ -1,6 +1,6 @@
 const axios = require("axios");
 const FormData = require("form-data");
-require("dotenv").config({ path: "../../.env" }); // Ensure dotenv is configured here
+//require("dotenv").config({ path: "../../.env" }); // Ensure dotenv is configured here
 
 const PHOTOROOM_API_KEY = process.env.PHOTOROOM_API_KEY;
 const PHOTOROOM_API_URL = "https://sdk.photoroom.com/v1/segment";
