@@ -123,6 +123,8 @@ updateLayout();
 nextBtn.addEventListener("click", async () => {
   if (nextBtn.disabled) return;
 
+  const apiUrl = `${window.location.origin}/api/process-outfit`;
+
   if (currentMode === "single") {
     const dz = document.querySelector(".dropzone.single.has-image");
     if (!dz) return;
@@ -143,14 +145,14 @@ nextBtn.addEventListener("click", async () => {
     formData.append("image", blob, `${label}.png`);
 
     try {
-      const response = await fetch("http://localhost:4000/api/process-outfit", {
+      const response = await fetch(apiUrl, {
         method: "POST",
         body: formData,
       });
 
       const result = await response.json();
       sessionStorage.setItem("fitpaletteResults", JSON.stringify(result));
-      sessionStorage.setItem("fitpaletteImage", base64Image); // optional
+      sessionStorage.setItem("fitpaletteImage", base64Image);
       window.location.href = "results.html";
     } catch (err) {
       console.error("API upload failed:", err);
@@ -179,7 +181,7 @@ nextBtn.addEventListener("click", async () => {
     if (items.length === 0) return alert("Please upload at least one item.");
 
     try {
-      const response = await fetch("http://localhost:4000/api/process-outfit", {
+      const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ items }),
