@@ -1,7 +1,7 @@
 const express = require("express");
 const multer = require("multer");
 const axios = require("axios");
-//require("dotenv").config({ path: "../../.env" });
+
 
 // Import necessary services
 const geminiService = require("../services/geminiService");
@@ -29,6 +29,7 @@ const isWhiteOrNearWhite = (r, g, b) => {
 /* ---------- POST /api/process-outfit ---------- */
 router.post("/", upload.single("image"), async (req, res) => {
   try {
+    console.log("🔐 VISION_API_KEY loaded?", !!process.env.VISION_API_KEY);
     const apiKey = process.env.VISION_API_KEY;
 
     /* --------- MULTIPLE ITEMS (JSON) --------- */
