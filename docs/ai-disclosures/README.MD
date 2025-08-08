@@ -13,6 +13,8 @@ Here's the link to the AI Disclosure Form of Parmvir Dhillon:
 
 
 📄 [M2 AI Declaration PDF](./M2_AI_Declaration_Parmvir_Dhillon_301449799.pdf)
+[m2 video AI disclosure form](./M2video_AI_Declaration_Parmvir_Dhillon_301449799.pdf)
+
 
 
 Here's the link to AI Disclosure Form of Mehrdad Momeni Zadeh:
