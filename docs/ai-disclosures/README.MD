@@ -5,7 +5,8 @@ Here's the link to AI Disclosure Form of Veer Gajjar:
 
 Here's the link to AI Disclosure Form of Dilpreet Mann:
 [AI Disclosure Form: Dilpreet Mann](/docs/ai-disclosures/M0_AI_Declaration_Dilpreet_Mann_301608343.pdf)
-📄 [M2 code AI Decalaration PDF](./M2-code_AI_Declaration_Dilpreet_Mann_301608343.pdf)
+
+[M2 code AI Decalaration PDF](./M2-code_AI_Declaration_Dilpreet_Mann_301608343.pdf)
 [M2 report AI Decalaration PDF](./M2-Report_AI_Declaration_Dilpreet_Mann_301608343.pdf)
 [M2 video AI Decalaration PDF](./M2-Video_AI_Declaration_Dilpreet_Mann_301608343.pdf)
 
