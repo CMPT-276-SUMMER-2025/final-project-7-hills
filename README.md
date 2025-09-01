@@ -1,4 +1,15 @@
 # FitPalette
+![Node.js](https://img.shields.io/badge/Node.js-18+-green?logo=node.js)
+![Express](https://img.shields.io/badge/Express.js-Backend-black?logo=express)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
+![HTML](https://img.shields.io/badge/HTML-5-orange?logo=html5)
+![CSS](https://img.shields.io/badge/CSS-3-264de4?logo=css3&logoColor=white)
+![GoogleVision](https://img.shields.io/badge/API-Google_Vision-blue?logo=google)
+![Gemini](https://img.shields.io/badge/API-Gemini_1.5_Pro-purple)
+![PhotoRoom](https://img.shields.io/badge/API-PhotoRoom-pink)
+![Render](https://img.shields.io/badge/Deploy-Render.com-46E3B7?logo=render)
+![GitHub Actions](https://img.shields.io/badge/CI/CD-GitHub_Actions-blue?logo=githubactions)
+
 
 *AI-powered outfit color-harmony analysis*
 
